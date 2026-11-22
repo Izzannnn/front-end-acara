@@ -1,4 +1,8 @@
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import Link from "next/link";
+import { useRef } from "react";
 import {
   FiArrowUpRight,
   FiBarChart2,
@@ -16,6 +20,7 @@ import {
   Eyebrow,
   focusRing,
   primaryButton,
+  Reveal,
   secondaryButton,
   Sparkle,
 } from "./LandingUI";
@@ -128,8 +133,9 @@ const OrganizerVisual = () => {
                 className="flex h-full flex-1 flex-col justify-end gap-1.5"
               >
                 <span
+                  data-sales-bar
                   className={cn(
-                    "block w-full rounded-t-[4px]",
+                    "block w-full origin-bottom rounded-t-[4px]",
                     bar.height === "100%" ? "bg-brand" : "bg-[#EADCCD]",
                   )}
                   style={{ height: bar.height }}
@@ -192,9 +198,40 @@ const OrganizerVisual = () => {
   );
 };
 
+gsap.registerPlugin(ScrollTrigger);
+
 const LandingOrganizer = () => {
+  const scope = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from("[data-sales-bar]", {
+          scaleY: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          stagger: 0.08,
+          scrollTrigger: { trigger: "[data-sales-bar]", start: "top 85%" },
+        });
+        gsap.from("[data-org-benefit]", {
+          y: 24,
+          opacity: 0,
+          duration: 0.6,
+          ease: "power2.out",
+          stagger: 0.1,
+          clearProps: "transform,opacity",
+          scrollTrigger: { trigger: "[data-org-benefit]", start: "top 85%" },
+        });
+      });
+    },
+    { scope },
+  );
+
   return (
     <section
+      ref={scope}
       id="organizer"
       aria-labelledby="organizer-title"
       className="relative scroll-mt-24 overflow-hidden border-t border-[#E9DDCF] bg-sand py-20 sm:py-24 lg:py-28"
@@ -208,7 +245,7 @@ const LandingOrganizer = () => {
         className="absolute -right-20 top-1/3 h-72 w-72 rounded-full bg-brand/10 blur-[90px]"
       />
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div className="relative mx-auto w-full px-5 sm:px-8 lg:px-12 2xl:px-20">
         <div className="grid items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16 xl:gap-20">
           <div>
             <Eyebrow>Untuk organizer</Eyebrow>
@@ -234,6 +271,7 @@ const LandingOrganizer = () => {
                 return (
                   <div
                     key={benefit.title}
+                    data-org-benefit
                     className="flex items-start gap-3 rounded-2xl border border-[#E9DDCF] bg-[#FFFCF8]/80 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-[#D9C7B4] hover:shadow-[0_18px_40px_-30px_rgba(70,45,20,0.45)]"
                   >
                     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">
@@ -279,7 +317,9 @@ const LandingOrganizer = () => {
             </p>
           </div>
 
-          <OrganizerVisual />
+          <Reveal delay={0.15}>
+            <OrganizerVisual />
+          </Reveal>
         </div>
       </div>
     </section>

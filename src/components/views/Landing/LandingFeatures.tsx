@@ -155,7 +155,7 @@ const LandingFeatures = () => {
         className="absolute left-0 top-0 h-40 w-40 bg-[radial-gradient(#DECFBE_1.1px,transparent_1.1px)] bg-[size:15px_15px] opacity-60"
       />
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div className="relative mx-auto w-full px-5 sm:px-8 lg:px-12 2xl:px-20">
         <div className="max-w-[780px]">
           <Eyebrow>Semua yang kamu butuhkan</Eyebrow>
           <h2 className="mt-5 text-[2rem] font-extrabold leading-[1.08] tracking-[-0.045em] text-ink sm:text-[2.6rem] lg:text-[3rem]">
@@ -258,8 +258,8 @@ const LandingFeatures = () => {
               E-ticket langsung siap dipakai.
             </h3>
             <p className="mt-3 text-[13px] leading-[1.8] text-[#6F6256]">
-              Setelah pembayaran, tiket dan QR code langsung tersedia di
-              akunmu, tanpa perlu cetak.
+              Setelah pembayaran, tiket dan QR code langsung tersedia di akunmu,
+              tanpa perlu cetak.
             </p>
 
             <div className="mt-auto pt-7">
@@ -346,7 +346,7 @@ const LandingFeatures = () => {
                         Suara Senja
                       </span>
                       <span className="rounded-full border border-[#DCC9B7] bg-white/60 px-2.5 py-1 text-[9px] font-semibold text-[#6F6256]">
-                        Lari Pagi 10K
+                        Pasar Kreatif 07
                       </span>
                     </div>
                   </div>

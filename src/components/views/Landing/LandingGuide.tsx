@@ -1,4 +1,8 @@
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import Link from "next/link";
+import { useRef } from "react";
 import {
   FiArrowUpRight,
   FiCheck,
@@ -38,9 +42,58 @@ const GUIDE_STEPS = [
   },
 ];
 
+gsap.registerPlugin(ScrollTrigger);
+
 const LandingGuide = () => {
+  const scope = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // garis oranye "terisi" mengikuti scroll
+        gsap.fromTo(
+          "[data-guide-line]",
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "[data-guide-grid]",
+              start: "top 75%",
+              end: "bottom 60%",
+              scrub: 0.6,
+            },
+          },
+        );
+        gsap.from("[data-guide-step]", {
+          y: 70,
+          opacity: 0,
+          rotate: (i: number) => [-6, 4, -3][i] ?? 0,
+          duration: 0.9,
+          ease: "back.out(1.4)",
+          stagger: 0.18,
+          clearProps: "transform,opacity",
+          scrollTrigger: { trigger: "[data-guide-grid]", start: "top 80%" },
+        });
+        gsap.from("[data-guide-number]", {
+          rotateY: 180,
+          scale: 0.4,
+          duration: 0.8,
+          ease: "back.out(2)",
+          stagger: 0.18,
+          delay: 0.25,
+          scrollTrigger: { trigger: "[data-guide-grid]", start: "top 80%" },
+        });
+      });
+    },
+    { scope },
+  );
+
   return (
     <section
+      ref={scope}
       id="panduan"
       className="relative scroll-mt-24 overflow-hidden bg-cream py-20 sm:py-24 lg:py-28"
     >
@@ -49,7 +102,7 @@ const LandingGuide = () => {
         className="absolute right-0 top-1/4 h-64 w-40 bg-[radial-gradient(#E2D2C0_1.1px,transparent_1.1px)] bg-[size:16px_16px] opacity-50"
       />
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div className="relative mx-auto w-full px-5 sm:px-8 lg:px-12 2xl:px-20">
         <div className="flex flex-col justify-between gap-7 md:flex-row md:items-end">
           <div className="max-w-[700px]">
             <Eyebrow>Cara pesan tiket</Eyebrow>
@@ -83,10 +136,15 @@ const LandingGuide = () => {
           </div>
         </div>
 
-        <div className="relative mt-12">
+        <div data-guide-grid className="relative mt-12">
           <div
             aria-hidden="true"
             className="absolute left-[8%] right-[8%] top-10 hidden border-t border-dashed border-[#DCCDBD] md:block"
+          />
+          <div
+            data-guide-line
+            aria-hidden="true"
+            className="absolute left-[8%] right-[8%] top-[39px] hidden h-[3px] origin-left rounded-full bg-brand md:block"
           />
 
           <div className="relative grid gap-4 md:grid-cols-3">
@@ -96,10 +154,14 @@ const LandingGuide = () => {
               return (
                 <article
                   key={step.number}
+                  data-guide-step
                   className="group rounded-[26px] border border-[#E9DDCF] bg-[#FFFCF8] p-6 transition duration-500 hover:-translate-y-1 hover:border-[#D9C7B4] hover:shadow-[0_24px_50px_-35px_rgba(70,45,20,0.4)] sm:p-7"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="grid h-12 w-12 place-items-center rounded-full border border-[#F0DFCE] bg-brand-soft text-sm font-black text-brand">
+                    <span
+                      data-guide-number
+                      className="grid h-12 w-12 place-items-center rounded-full border border-[#F0DFCE] bg-brand-soft text-sm font-black text-brand"
+                    >
                       {step.number}
                     </span>
                     <span className="grid h-9 w-9 place-items-center rounded-full border border-[#EDE2D5] text-[#9A8D80] transition duration-300 group-hover:border-brand/30 group-hover:text-brand">

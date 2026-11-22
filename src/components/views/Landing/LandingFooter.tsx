@@ -47,9 +47,8 @@ const FooterLink = (props: { href: string; children: ReactNode }) => {
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center gap-2 text-[13px] text-cream/55 transition-colors hover:text-brand",
+        "inline-flex items-center gap-2 text-[13px] text-[#6F6256] transition-colors hover:text-brand",
         focusRing,
-        "focus-visible:ring-offset-ink",
         "rounded",
       )}
     >
@@ -62,7 +61,7 @@ const LandingFooter = () => {
   return (
     <footer
       id="kontak"
-      className="relative scroll-mt-24 overflow-hidden bg-ink text-cream"
+      className="relative scroll-mt-24 overflow-hidden border-t border-[#F6D6BE] bg-brand-soft text-ink"
     >
       <div
         aria-hidden="true"
@@ -70,16 +69,16 @@ const LandingFooter = () => {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[-44px] right-0 select-none text-[clamp(110px,16vw,220px)] font-black leading-none tracking-[-0.08em] text-white/[0.025]"
+        className="pointer-events-none absolute bottom-[-44px] right-0 select-none text-[clamp(110px,16vw,220px)] font-black leading-none tracking-[-0.08em] text-brand/[0.06]"
       >
         TixLy
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div className="relative mx-auto w-full px-5 sm:px-8 lg:px-12 2xl:px-20">
         <div className="grid gap-12 py-16 lg:grid-cols-[1.05fr_1.4fr] lg:gap-20 lg:py-20">
           <div id="tentang" className="scroll-mt-28">
-            <Logo variant="light" />
-            <p className="mt-5 max-w-[380px] text-[13px] leading-[1.9] text-cream/50">
+            <Logo />
+            <p className="mt-5 max-w-[380px] text-[13px] leading-[1.9] text-[#7E6F60]">
               Temukan festival, konser, pertunjukan, dan acara komunitas
               favoritmu. Pesan tiket resmi, dapatkan e-ticket, dan nikmati
               pengalamannya—semuanya dalam satu tempat.
@@ -97,9 +96,8 @@ const LandingFooter = () => {
                     rel="noreferrer"
                     aria-label={social.label}
                     className={cn(
-                      "grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-cream/60 transition hover:border-brand/40 hover:bg-brand/10 hover:text-brand",
+                      "grid h-9 w-9 place-items-center rounded-full border border-[#E7D9C9] bg-white text-[#6F6256] transition hover:border-brand/40 hover:bg-brand/10 hover:text-brand",
                       focusRing,
-                      "focus-visible:ring-offset-ink",
                     )}
                   >
                     <Icon aria-hidden="true" className="h-4 w-4" />
@@ -111,7 +109,7 @@ const LandingFooter = () => {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             <div>
-              <h3 className="text-[9px] font-semibold uppercase tracking-[0.22em] text-cream/35">
+              <h3 className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#9A8D80]">
                 Jelajahi
               </h3>
               <ul className="mt-4 space-y-3">
@@ -124,7 +122,7 @@ const LandingFooter = () => {
             </div>
 
             <div>
-              <h3 className="text-[9px] font-semibold uppercase tracking-[0.22em] text-cream/35">
+              <h3 className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#9A8D80]">
                 Akun
               </h3>
               <ul className="mt-4 space-y-3">
@@ -137,7 +135,7 @@ const LandingFooter = () => {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <h3 className="text-[9px] font-semibold uppercase tracking-[0.22em] text-cream/35">
+              <h3 className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#9A8D80]">
                 Bantuan
               </h3>
               <ul className="mt-4 space-y-3">
@@ -150,9 +148,8 @@ const LandingFooter = () => {
                   <a
                     href="mailto:hak@hubaduan.id"
                     className={cn(
-                      "inline-flex items-center gap-2 text-[13px] text-cream/55 transition-colors hover:text-brand",
+                      "inline-flex items-center gap-2 text-[13px] text-[#6F6256] transition-colors hover:text-brand",
                       focusRing,
-                      "focus-visible:ring-offset-ink",
                       "rounded",
                     )}
                   >
@@ -164,9 +161,8 @@ const LandingFooter = () => {
                   <a
                     href="tel:+622112345678"
                     className={cn(
-                      "inline-flex items-center gap-2 text-[13px] text-cream/55 transition-colors hover:text-brand",
+                      "inline-flex items-center gap-2 text-[13px] text-[#6F6256] transition-colors hover:text-brand",
                       focusRing,
-                      "focus-visible:ring-offset-ink",
                       "rounded",
                     )}
                   >
@@ -174,7 +170,7 @@ const LandingFooter = () => {
                     (021) 1234-5678
                   </a>
                 </li>
-                <li className="flex items-center gap-2 text-[13px] text-cream/55">
+                <li className="flex items-center gap-2 text-[13px] text-[#6F6256]">
                   <FiMapPin aria-hidden="true" className="h-3.5 w-3.5" />
                   Jakarta, Indonesia
                 </li>
@@ -183,16 +179,15 @@ const LandingFooter = () => {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-white/10 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[11px] text-cream/40">
+        <div className="flex flex-col gap-4 border-t border-[#E9DDCF] py-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[11px] text-[#9A8D80]">
             &copy; 2026 TixLy. All Rights Reserved.
           </p>
           <Link
             href="#beranda"
             className={cn(
-              "inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/40 transition-colors hover:text-brand",
+              "inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9A8D80] transition-colors hover:text-brand",
               focusRing,
-              "focus-visible:ring-offset-ink",
               "rounded",
             )}
           >

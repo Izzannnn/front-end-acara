@@ -20,3 +20,36 @@ html {
     animation: none;
   }
 }
+
+/* Landing: heading pakai font display (Outfit) */
+.landing-root :is(h1, h2, h3) {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+/* aksen serif italic lama -> display tebal */
+.landing-root .font-serif {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 800;
+}
+
+/* Landing: tiap section utama setinggi layar, konten di tengah.
+   Strip partner & pita teks (tanpa id) sengaja tidak ikut. */
+.landing-root main section[id] {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  scroll-snap-align: start;
+}
+
+/* scroll "menempel" lembut ke awal section, hanya di halaman landing */
+html:has(.landing-root) {
+  scroll-snap-type: y proximity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.landing-root) {
+    scroll-snap-type: none;
+  }
+}

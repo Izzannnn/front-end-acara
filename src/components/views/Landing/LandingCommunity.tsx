@@ -105,7 +105,9 @@ const CommunityVisual = () => {
             <p className="text-lg font-extrabold leading-none tracking-[-0.04em] text-ink">
               8.420
             </p>
-            <p className="mt-1 text-[9px] text-[#8B7D70]">penonton akan hadir</p>
+            <p className="mt-1 text-[9px] text-[#8B7D70]">
+              penonton akan hadir
+            </p>
           </div>
         </div>
 
@@ -199,7 +201,7 @@ const LandingCommunity = () => {
         className="absolute right-[-10%] top-0 h-[420px] w-[420px] rounded-full bg-[#FFF9F2]/80 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div className="relative mx-auto w-full px-5 sm:px-8 lg:px-12 2xl:px-20">
         <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-20">
           <div className="order-2 lg:order-1">
             <CommunityVisual />

@@ -35,7 +35,7 @@ const LandingPartners = () => {
       aria-label="Penyelenggara event di TixLy"
       className="border-y border-[#EDE2D5] bg-[#FFF6EC]"
     >
-      <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-7 sm:flex-row sm:items-center sm:gap-8 sm:px-8 lg:px-10">
+      <div className="mx-auto flex w-full flex-col gap-5 px-5 py-7 sm:flex-row sm:items-center sm:gap-8 sm:px-8 lg:px-12 2xl:px-20">
         <p className="flex shrink-0 items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#8B7D70] sm:text-[10px]">
           <span aria-hidden="true" className="h-px w-6 bg-[#CBB9A6]" />
           Diselenggarakan oleh

@@ -13,7 +13,7 @@ const CTA_BENEFITS = [
 
 const DigitalTicket = () => {
   return (
-    <div className="relative mx-auto w-full max-w-[320px] rotate-[3deg] rounded-[26px] bg-[#FFF7EE] p-6 text-ink shadow-[0_35px_80px_-25px_rgba(0,0,0,0.6)] transition duration-500 hover:rotate-0">
+    <div className="relative mx-auto w-full max-w-[320px] rotate-[3deg] rounded-[26px] bg-[#FFF7EE] p-6 text-ink shadow-[0_35px_80px_-25px_rgba(120,60,20,0.35)] transition duration-500 hover:rotate-0">
       <div
         aria-hidden="true"
         className="absolute -right-6 -top-6 h-20 w-20 rounded-full border-[12px] border-brand/10"
@@ -43,11 +43,11 @@ const DigitalTicket = () => {
       <div className="relative my-6 border-t border-dashed border-[#D9C7B4]">
         <span
           aria-hidden="true"
-          className="absolute -left-8 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-ink"
+          className="absolute -left-8 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-[#FFE6D2]"
         />
         <span
           aria-hidden="true"
-          className="absolute -right-8 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-ink"
+          className="absolute -right-8 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-[#FFE6D2]"
         />
       </div>
 
@@ -80,32 +80,32 @@ const LandingCta = () => {
       id="mulai"
       className="relative scroll-mt-24 bg-cream pb-20 pt-4 sm:pb-24 lg:pb-28"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="relative overflow-hidden rounded-[32px] bg-ink px-6 py-12 sm:px-10 sm:py-14 lg:rounded-[38px] lg:px-16 lg:py-16">
+      <div className="mx-auto w-full px-5 sm:px-8 lg:px-12 2xl:px-20">
+        <div className="relative overflow-hidden rounded-[32px] border border-[#F6D6BE] bg-gradient-to-br from-brand-soft via-[#FFE9D8] to-[#FFDCC2] px-6 py-12 sm:px-10 sm:py-14 lg:rounded-[38px] lg:px-16 lg:py-16">
           <div
             aria-hidden="true"
-            className="absolute -right-28 -top-40 h-[500px] w-[500px] rounded-full bg-brand/25 blur-[100px]"
+            className="absolute -right-28 -top-40 h-[500px] w-[500px] rounded-full bg-white/70 blur-[100px]"
           />
           <div
             aria-hidden="true"
-            className="absolute -left-24 bottom-[-130px] h-72 w-72 rounded-full border-[30px] border-white/[0.04]"
+            className="absolute -left-24 bottom-[-130px] h-72 w-72 rounded-full border-[30px] border-brand/[0.07]"
           />
           <div
             aria-hidden="true"
-            className="absolute right-10 top-10 hidden h-28 w-40 bg-[radial-gradient(rgba(255,255,255,0.18)_1px,transparent_1px)] bg-[size:14px_14px] sm:block"
+            className="absolute right-10 top-10 hidden h-28 w-40 bg-[radial-gradient(rgba(251,114,33,0.25)_1px,transparent_1px)] bg-[size:14px_14px] sm:block"
           />
           <Sparkle className="absolute bottom-10 left-1/2 hidden h-6 w-6 text-brand/60 lg:block" />
 
           <div className="relative grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
             <div>
-              <Eyebrow tone="light">Tiket digital</Eyebrow>
-              <h2 className="mt-5 max-w-[620px] text-[2.1rem] font-extrabold leading-[1.05] tracking-[-0.05em] text-cream sm:text-[2.7rem] lg:text-[3.1rem]">
+              <Eyebrow>Tiket digital</Eyebrow>
+              <h2 className="mt-5 max-w-[620px] text-[2.1rem] font-extrabold leading-[1.05] tracking-[-0.05em] text-ink sm:text-[2.7rem] lg:text-[3.1rem]">
                 Petualangan berikutnya, tinggal{" "}
                 <span className="font-serif font-normal italic text-brand">
                   satu tiket.
                 </span>
               </h2>
-              <p className="mt-5 max-w-[540px] text-[14px] leading-[1.8] text-cream/60 sm:text-[15px]">
+              <p className="mt-5 max-w-[540px] text-[14px] leading-[1.8] text-[#6F6256] sm:text-[15px]">
                 Temukan event yang bikin kamu excited, amankan tiketnya, dan
                 simpan e-ticket di ponsel. Semua dalam satu akun TixLy.
               </p>
@@ -114,7 +114,7 @@ const LandingCta = () => {
                 {CTA_BENEFITS.map((benefit) => (
                   <li
                     key={benefit}
-                    className="flex items-center gap-2 text-[11px] font-medium text-cream/75"
+                    className="flex items-center gap-2 text-[11px] font-medium text-ink"
                   >
                     <span className="grid h-4 w-4 place-items-center rounded-full bg-brand/15 text-brand">
                       <FiCheck aria-hidden="true" className="h-2.5 w-2.5" />
@@ -130,7 +130,7 @@ const LandingCta = () => {
                   className={cn(
                     primaryButton,
                     focusRing,
-                    "focus-visible:ring-offset-ink",
+
                     "group",
                   )}
                 >
@@ -143,9 +143,8 @@ const LandingCta = () => {
                 <Link
                   href="/auth/register"
                   className={cn(
-                    "inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-cream transition duration-300 hover:-translate-y-0.5 hover:bg-white/10",
+                    "inline-flex items-center justify-center gap-2 rounded-full border border-[#E7C9B0] bg-white/70 px-6 py-3.5 text-sm font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:bg-white",
                     focusRing,
-                    "focus-visible:ring-offset-ink",
                   )}
                 >
                   Buat Akun Gratis
@@ -156,7 +155,7 @@ const LandingCta = () => {
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/20 blur-3xl"
+                className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/60 blur-3xl"
               />
               <DigitalTicket />
             </div>

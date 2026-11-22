@@ -1,8 +1,20 @@
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import Image from "next/image";
 import Link from "next/link";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { FiArrowRight, FiBell, FiCheck, FiPlay } from "react-icons/fi";
 
 import { cn } from "@/utils/cn";
 
+import { DrawnMark, Magnetic, Sticker } from "./LandingFx";
 import {
   focusRing,
   primaryButton,
@@ -35,9 +47,17 @@ const HeroPoster = () => {
         aria-hidden="true"
         className="absolute inset-0 bg-[radial-gradient(circle_at_85%_0%,rgba(251,114,33,0.4),transparent_48%)]"
       />
+      <Image
+        src="/images/events/festival-2026.jpg"
+        alt=""
+        fill
+        priority
+        sizes="(min-width: 1024px) 320px, 63vw"
+        className="object-cover"
+      />
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-[30%] h-[72%] w-[125%] -translate-x-1/2 rounded-t-full bg-brand"
+        className="absolute inset-0 bg-gradient-to-b from-ink/50 via-brand/10 to-ink/30"
       />
       <div
         aria-hidden="true"
@@ -98,11 +118,17 @@ const HeroVisual = () => {
       <Sparkle className="absolute left-[7%] top-[1%] h-7 w-7 text-brand sm:h-8 sm:w-8" />
       <Sparkle className="absolute bottom-[34%] right-[1%] h-4 w-4 text-ink/20 sm:h-5 sm:w-5" />
 
-      <div className="absolute left-[1%] top-[5%] z-10 w-[63%] max-w-[320px] -rotate-[4deg] transition duration-500 hover:rotate-0">
+      <div
+        data-hero-card
+        className="absolute left-[1%] top-[5%] z-10 w-[63%] max-w-[320px] -rotate-[4deg] transition duration-500 hover:rotate-0"
+      >
         <HeroPoster />
       </div>
 
-      <div className="absolute bottom-0 right-0 z-20 w-[68%] max-w-[320px] rotate-[3deg] rounded-[22px] border border-[#E8DACC] bg-[#FFFCF8] p-4 shadow-[0_28px_60px_-22px_rgba(23,19,16,0.45)] transition duration-500 hover:rotate-0 sm:p-5">
+      <div
+        data-hero-card
+        className="absolute bottom-0 right-0 z-20 w-[68%] max-w-[320px] rotate-[3deg] rounded-[22px] border border-[#E8DACC] bg-[#FFFCF8] p-4 shadow-[0_28px_60px_-22px_rgba(23,19,16,0.45)] transition duration-500 hover:rotate-0 sm:p-5"
+      >
         <div className="flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 text-sm font-extrabold tracking-[-0.03em] text-ink">
             <span className="h-3.5 w-3.5 rotate-[-8deg] rounded-[4px] bg-brand" />
@@ -148,7 +174,10 @@ const HeroVisual = () => {
         </div>
       </div>
 
-      <div className="absolute right-0 top-[5%] z-30 flex items-center gap-2.5 rounded-2xl border border-white/70 bg-white/90 px-3 py-2.5 shadow-[0_16px_35px_-15px_rgba(23,19,16,0.35)] backdrop-blur md:right-[-2%]">
+      <div
+        data-hero-float
+        className="absolute right-0 top-[5%] z-30 flex items-center gap-2.5 rounded-2xl border border-white/70 bg-white/90 px-3 py-2.5 shadow-[0_16px_35px_-15px_rgba(23,19,16,0.35)] backdrop-blur md:right-[-2%]"
+      >
         <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E9F6ED] text-[#2E8A4C]">
           <FiCheck aria-hidden="true" className="h-4 w-4" />
         </span>
@@ -160,7 +189,10 @@ const HeroVisual = () => {
         </div>
       </div>
 
-      <div className="absolute bottom-[15%] left-[-2%] z-30 hidden items-center gap-2.5 rounded-2xl bg-ink px-3.5 py-3 text-cream shadow-[0_18px_40px_-18px_rgba(23,19,16,0.7)] sm:flex">
+      <div
+        data-hero-float
+        className="absolute bottom-[15%] left-[-2%] z-30 hidden items-center gap-2.5 rounded-2xl bg-ink px-3.5 py-3 text-cream shadow-[0_18px_40px_-18px_rgba(23,19,16,0.7)] sm:flex"
+      >
         <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand text-white">
           <FiBell aria-hidden="true" className="h-4 w-4" />
         </span>
@@ -180,9 +212,173 @@ const TRUST_AVATARS = [
   { initial: "S", className: "bg-[#F2D895] text-[#6B5213]" },
 ];
 
+type HeroRole = "penonton" | "organizer";
+
+const HERO_ROLES = {
+  penonton: {
+    tab: "Saya Penonton",
+    title: "Cari acara seru, pesan tiketnya tanpa",
+    mark: "ribet.",
+    description:
+      "Dari festival musik hingga pertemuan komunitas, temukan acara yang paling kamu tunggu. Pilih tiket, bayar dengan aman, dan langsung dapat e-ticket di TixLy.",
+    primary: { label: "Jelajahi Event", href: "#event" },
+    secondary: { label: "Cara Pesan Tiket", href: "#panduan" },
+  },
+  organizer: {
+    tab: "Saya Organizer",
+    title: "Bikin event, jual tiket, pantau semuanya",
+    mark: "real-time.",
+    description:
+      "Halaman event gratis, dasbor penjualan langsung, kode promo, dan check-in pengunjung. Fokus ke acaranya, urusan tiket biar TixLy yang bantu.",
+    primary: { label: "Daftar sebagai Organizer", href: "/auth/register" },
+    secondary: { label: "Lihat Fitur Organizer", href: "#organizer" },
+  },
+};
+
+const FLAP_WORDS = ["KONSER", "FESTIVAL", "PAMERAN"];
+
+/* Papan split-flap ala papan keberangkatan: jumlah kotak mengikuti panjang kata. */
+const FlapBoard = () => {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(
+      () => setIndex((i) => (i + 1) % FLAP_WORDS.length),
+      2600,
+    );
+    return () => clearInterval(id);
+  }, []);
+
+  const chars = FLAP_WORDS[index].split("");
+
+  return (
+    <>
+      <span className="sr-only">{FLAP_WORDS.join(", ").toLowerCase()}</span>
+      <motion.span
+        layout
+        aria-hidden="true"
+        className="inline-flex gap-[3px] [perspective:400px]"
+      >
+        <AnimatePresence initial={false}>
+          {chars.map((char, i) =>
+            char === " " ? (
+              // spasi = jeda, bukan kotak kosong
+              <motion.span key={i} layout className="w-2" />
+            ) : (
+              <motion.span
+                key={i}
+                layout
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0, opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="relative grid h-8 w-[22px] place-items-center overflow-hidden rounded-[5px] border-2 border-ink bg-white font-display text-[13px] font-bold text-ink after:absolute after:inset-x-0 after:top-1/2 after:h-px after:bg-ink/20 sm:w-6"
+              >
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.span
+                    key={`${index}-${i}`}
+                    initial={{ rotateX: -90, opacity: 0 }}
+                    animate={{ rotateX: 0, opacity: 1 }}
+                    exit={{ rotateX: 90, opacity: 0 }}
+                    transition={{ duration: 0.3, delay: i * 0.045 }}
+                    className="col-start-1 row-start-1"
+                  >
+                    {char}
+                  </motion.span>
+                </AnimatePresence>
+              </motion.span>
+            ),
+          )}
+        </AnimatePresence>
+      </motion.span>
+    </>
+  );
+};
+
 const LandingHero = () => {
+  const scope = useRef<HTMLElement>(null);
+  const [role, setRole] = useState<HeroRole>("penonton");
+  const content = HERO_ROLES[role];
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), {
+    stiffness: 120,
+    damping: 18,
+  });
+  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), {
+    stiffness: 120,
+    damping: 18,
+  });
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap
+          .timeline({ defaults: { ease: "power3.out" } })
+          .from("[data-hero-word]", {
+            rotateX: -90,
+            yPercent: 40,
+            opacity: 0,
+            transformOrigin: "50% 100%",
+            duration: 0.7,
+            stagger: 0.06,
+            ease: "back.out(1.7)",
+            clearProps: "transform,opacity",
+          })
+          .from(
+            "[data-hero-item]",
+            {
+              y: 36,
+              opacity: 0,
+              duration: 0.8,
+              stagger: 0.1,
+              clearProps: "transform,opacity",
+            },
+            "-=0.6",
+          )
+          .from(
+            "[data-hero-card]",
+            {
+              y: 80,
+              opacity: 0,
+              duration: 1,
+              stagger: 0.15,
+              // kembalikan ke kelas Tailwind (rotate + hover:rotate-0)
+              clearProps: "transform,opacity",
+            },
+            "-=0.7",
+          )
+          .from(
+            "[data-hero-float]",
+            {
+              scale: 0.6,
+              opacity: 0,
+              duration: 0.6,
+              stagger: 0.12,
+              ease: "back.out(1.8)",
+            },
+            "-=0.4",
+          )
+          .add(() => {
+            gsap.to("[data-hero-float]", {
+              y: -10,
+              duration: 2.2,
+              ease: "sine.inOut",
+              repeat: -1,
+              yoyo: true,
+              stagger: 0.6,
+            });
+          });
+      });
+    },
+    { scope },
+  );
+
   return (
     <section
+      ref={scope}
       id="beranda"
       className="relative scroll-mt-24 overflow-hidden bg-cream pb-14 pt-[122px] sm:pb-20 sm:pt-[142px] lg:pb-24 lg:pt-[158px]"
     >
@@ -192,58 +388,127 @@ const LandingHero = () => {
         <div className="absolute left-1/2 top-24 hidden h-[420px] w-px bg-gradient-to-b from-transparent via-[#E8D9C9] to-transparent lg:block" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div className="relative mx-auto w-full px-5 sm:px-8 lg:px-12 2xl:px-20">
         <div className="grid items-center gap-14 lg:grid-cols-[1.06fr_0.94fr] lg:gap-8">
-          <div className="animate-fade-up">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#E7D9C9] bg-white/60 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6F6256] backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-              Tiket resmi untuk acara favoritmu
-            </span>
-
-            <h1 className="mt-6 max-w-[680px] text-[2.65rem] font-extrabold leading-[1.02] tracking-[-0.055em] text-ink sm:text-[3.5rem] lg:text-[4.15rem] xl:text-[4.5rem]">
-              Cari acara seru, pesan tiketnya tanpa{" "}
-              <span className="relative inline-block text-brand">
-                <span className="font-serif font-normal italic">ribet.</span>
-                <Sparkle className="absolute -right-4 -top-2 h-3.5 w-3.5 text-brand sm:-right-5 sm:-top-3 sm:h-4 sm:w-4" />
+          <div>
+            <div
+              data-hero-item
+              className="mb-6 inline-flex flex-wrap items-center gap-3"
+            >
+              <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7E6F60]">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-brand" />
+                Sekarang di TixLy
               </span>
-            </h1>
-
-            <p className="mt-6 max-w-[540px] text-[16px] leading-[1.75] text-[#6F6256] sm:text-[17px]">
-              Dari festival musik hingga pertemuan komunitas, temukan acara yang
-              paling kamu tunggu. Pilih tiket, bayar dengan aman, dan langsung
-              dapat e-ticket di TixLy.
-            </p>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-              <Link
-                href="#event"
-                className={cn(primaryButton, focusRing, "group")}
-              >
-                Jelajahi Event
-                <FiArrowRight
-                  aria-hidden="true"
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
-                />
-              </Link>
-              <Link
-                href="#panduan"
-                className={cn(
-                  secondaryButton,
-                  focusRing,
-                  "group justify-start bg-transparent pl-2.5 pr-5 sm:bg-white/70",
-                )}
-              >
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-cream transition-transform duration-300 group-hover:scale-105">
-                  <FiPlay
-                    aria-hidden="true"
-                    className="ml-0.5 h-3.5 w-3.5"
-                  />
-                </span>
-                Cara Pesan Tiket
-              </Link>
+              <FlapBoard />
+            </div>
+            <br />
+            <div
+              data-hero-item
+              role="tablist"
+              aria-label="Pilih peran"
+              className="inline-flex rounded-full border border-[#E7D9C9] bg-white/70 p-1 backdrop-blur"
+            >
+              {(Object.keys(HERO_ROLES) as HeroRole[]).map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={role === key}
+                  onClick={() => setRole(key)}
+                  className={cn(
+                    "relative rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors",
+                    role === key
+                      ? "text-white"
+                      : "text-[#6F6256] hover:text-ink",
+                    focusRing,
+                  )}
+                >
+                  {role === key && (
+                    <motion.span
+                      layoutId="hero-role-pill"
+                      className="absolute inset-0 rounded-full bg-brand shadow-[0_10px_24px_-12px_rgba(251,114,33,0.9)]"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 34,
+                      }}
+                    />
+                  )}
+                  <span className="relative">{HERO_ROLES[key].tab}</span>
+                </button>
+              ))}
             </div>
 
-            <div className="mt-10 flex flex-col gap-4 border-t border-[#E9DDCF] pt-6 sm:flex-row sm:items-center sm:gap-5">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={role}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <h1 className="mt-7 max-w-[700px] font-display text-[clamp(2.5rem,6vw,4.7rem)] font-extrabold leading-[1.04] tracking-[-0.04em] text-ink [perspective:700px]">
+                  {content.title.split(" ").map((word, i) => (
+                    <Fragment key={`${word}-${i}`}>
+                      <span data-hero-word className="inline-block">
+                        {word}
+                      </span>{" "}
+                    </Fragment>
+                  ))}
+                  <span data-hero-word className="inline-block text-brand">
+                    <DrawnMark delay={0.9}>{content.mark}</DrawnMark>
+                  </span>
+                </h1>
+
+                <p
+                  data-hero-item
+                  className="mt-6 max-w-[540px] text-[16px] leading-[1.75] text-[#6F6256] sm:text-[17px]"
+                >
+                  {content.description}
+                </p>
+
+                <div
+                  data-hero-item
+                  className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4"
+                >
+                  <Magnetic className="w-full sm:w-auto">
+                    <Link
+                      href={content.primary.href}
+                      className={cn(primaryButton, focusRing, "group w-full")}
+                    >
+                      {content.primary.label}
+                      <FiArrowRight
+                        aria-hidden="true"
+                        className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                      />
+                    </Link>
+                  </Magnetic>
+                  <Magnetic strength={0.2} className="w-full sm:w-auto">
+                    <Link
+                      href={content.secondary.href}
+                      className={cn(
+                        secondaryButton,
+                        focusRing,
+                        "group w-full justify-start bg-transparent pl-2.5 pr-5 sm:bg-white/70",
+                      )}
+                    >
+                      <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-soft text-brand transition-transform duration-300 group-hover:scale-105">
+                        <FiPlay
+                          aria-hidden="true"
+                          className="ml-0.5 h-3.5 w-3.5"
+                        />
+                      </span>
+                      {content.secondary.label}
+                    </Link>
+                  </Magnetic>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            <div
+              data-hero-item
+              className="mt-10 flex flex-col gap-4 border-t border-[#E9DDCF] pt-6 sm:flex-row sm:items-center sm:gap-5"
+            >
               <div className="flex items-center gap-3">
                 <div className="flex -space-x-2.5">
                   {TRUST_AVATARS.map((avatar) => (
@@ -281,10 +546,53 @@ const LandingHero = () => {
           </div>
 
           <div
-            className="relative animate-fade-up lg:pl-4"
-            style={{ animationDelay: "120ms" }}
+            className="relative [perspective:1200px] lg:pl-4"
+            onMouseMove={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              mx.set((e.clientX - r.left) / r.width - 0.5);
+              my.set((e.clientY - r.top) / r.height - 0.5);
+            }}
+            onMouseLeave={() => {
+              mx.set(0);
+              my.set(0);
+            }}
           >
-            <HeroVisual />
+            <motion.div style={{ rotateX, rotateY }}>
+              <HeroVisual />
+            </motion.div>
+
+            <Sticker rotate={-12} className="left-[38%] top-0 hidden sm:block">
+              <span className="relative grid h-24 w-24 place-items-center rounded-full bg-brand text-white shadow-[0_18px_35px_-15px_rgba(251,114,33,0.9)]">
+                <svg
+                  viewBox="0 0 100 100"
+                  aria-hidden="true"
+                  className="absolute inset-0 h-full w-full animate-[spin_14s_linear_infinite]"
+                >
+                  <defs>
+                    <path
+                      id="sticker-circle"
+                      d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"
+                    />
+                  </defs>
+                  <text className="fill-white text-[10.5px] font-bold uppercase tracking-[0.2em]">
+                    <textPath href="#sticker-circle">
+                      Tiket resmi ✦ Tiket resmi ✦
+                    </textPath>
+                  </text>
+                </svg>
+                <span className="text-lg font-black">100%</span>
+              </span>
+            </Sticker>
+
+            <Sticker
+              rotate={8}
+              className="bottom-[-10px] left-[6%] hidden sm:block"
+            >
+              <span className="inline-flex items-center gap-2 rounded-full border-2 border-dashed border-brand bg-white px-4 py-2 text-xs font-bold text-ink shadow-[0_14px_30px_-16px_rgba(23,19,16,0.4)]">
+                <Sparkle className="h-3.5 w-3.5 text-brand" />
+                Seret aku!
+              </span>
+            </Sticker>
           </div>
         </div>
       </div>

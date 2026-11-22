@@ -1,4 +1,4 @@
-export type EventTheme = "tgif" | "senja" | "pasar" | "lari";
+export type EventTheme = "tgif" | "senja" | "pasar";
 
 export interface LandingEvent {
   id: string;
@@ -66,17 +66,5 @@ export const LANDING_EVENTS: LandingEvent[] = [
     description:
       "Temui produk lokal, lokakarya, dan pertunjukan komunitas dalam satu akhir pekan yang hangat. Sebuah ruang untuk bertemu, belajar, dan tumbuh bersama.",
     theme: "pasar",
-  },
-  {
-    id: "lari-pagi-10k",
-    title: "Lari Pagi 10K",
-    organizer: "Bumi Run",
-    category: "Olahraga",
-    date: "20 Desember 2026",
-    time: "05.30 WIB",
-    location: "Jakarta",
-    description:
-      "Lari santai 10 kilometer menyusuri kota, terbuka untuk pelari pemula hingga komunitas berpengalaman. Bawa energi terbaikmu dan rayakan garis finis bersama.",
-    theme: "lari",
   },
 ];
