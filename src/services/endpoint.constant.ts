@@ -6,6 +6,7 @@ const endpoint = {
     WISHLIST: '/wishlist',
     ORDERS: '/orders',
     POINTS: '/points',
+    NOTIFICATIONS: '/notifications',
 }
 
 export default endpoint

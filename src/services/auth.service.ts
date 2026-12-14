@@ -1,6 +1,7 @@
 import instance from "@/libs/axios/instance";
 import endpoint from "./endpoint.constant";
 import { IActivation, IEmailRequest, ILogin, IRegister, IResetPassword } from "@/types/Auth";
+import { IChangePassword, IMe, IUpdateProfile } from "@/types/Member";
 
 const authServices = {
     register: (payload: IRegister) => {
@@ -23,6 +24,14 @@ const authServices = {
                 Authorization: `Bearer ${token}`,
             },
         }),
+    me: () => instance.get<{ data: IMe }>(`${endpoint.AUTH}/me`),
+    updateProfile: (payload: IUpdateProfile) => instance.put<{ data: IMe }>(`${endpoint.AUTH}/me`, payload),
+    updateAvatar: (file: File) => {
+        const form = new FormData();
+        form.append("file", file);
+        return instance.put<{ data: IMe }>(`${endpoint.AUTH}/me/avatar`, form, { headers: { "Content-Type": "multipart/form-data" }, timeout: 60000 });
+    },
+    changePassword: (payload: IChangePassword) => instance.put(`${endpoint.AUTH}/me/password`, payload),
 }
 
 export default authServices

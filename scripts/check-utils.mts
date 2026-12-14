@@ -4,6 +4,7 @@ import { safeCallbackUrl, homeForRole } from "../src/utils/redirect.ts";
 import { toLoginErrorCode, jwtExpiresAt, isAccessTokenExpired } from "../src/utils/auth-errors.ts";
 import { eventStatusBadge, ticketQtyLimit, buyDisabledReason, encodeCheckoutItems, decodeCheckoutItems } from "../src/utils/event.ts";
 import { maxRedeemablePoints, priceOrder, secondsLeft, formatCountdown } from "../src/utils/order.ts";
+import { isValidPhone, normalizePhone, avatarFileError, notificationHref } from "../src/utils/member.ts";
 import { formatRupiah, formatEventDateTime, dateInputToIso } from "../src/utils/format.ts";
 
 // callbackUrl: contoh jahat harus jatuh ke /home
@@ -94,5 +95,22 @@ assert.equal(secondsLeft("2026-01-01T00:10:00Z", Date.parse("2026-01-01T00:00:00
 assert.equal(secondsLeft("2026-01-01T00:00:00Z", Date.parse("2026-01-01T00:10:00Z")), 0);
 assert.equal(secondsLeft(undefined), 0);
 assert.equal(formatCountdown(605), "10:05");
+
+// profil & notifikasi
+assert.equal(isValidPhone(normalizePhone("0812-3456 7890")), true);
+assert.equal(isValidPhone("+6281234567890"), true);
+assert.equal(isValidPhone("0712345678"), false);
+assert.equal(isValidPhone("081234567"), false);
+assert.equal(isValidPhone("0812345678901234"), false);
+assert.equal(avatarFileError({ type: "image/png", size: 1000 }), "");
+assert.notEqual(avatarFileError({ type: "image/gif", size: 1000 }), "");
+assert.notEqual(avatarFileError({ type: "image/jpeg", size: 4 * 1024 * 1024 + 1 }), "");
+const n = { type: "payment_success", refType: "order" as const, orderCode: "ORD-1", eventSlug: null };
+assert.equal(notificationHref({ ...n, link: "/tickets/ORD-1" }), "/tickets/ORD-1");
+assert.equal(notificationHref({ ...n, link: "https://evil.com" }), "/tickets/ORD-1");
+assert.equal(notificationHref({ ...n, link: "//evil.com" }), "/tickets/ORD-1");
+assert.equal(notificationHref({ ...n, type: "order_created", link: "" }), "/payment-status/ORD-1");
+assert.equal(notificationHref({ type: "event_cancelled", link: "", refType: "event", orderCode: null, eventSlug: "konser-a" }), "/event/konser-a");
+assert.equal(notificationHref({ type: "announcement", link: "", refType: null, orderCode: null, eventSlug: null }), "/notifications");
 
 console.log("check-utils: semua OK");

@@ -1,12 +1,12 @@
 import PublicLayout from "@/components/layouts/PublicLayout";
-import ComingSoon from "@/components/views/ComingSoon";
+import Notifications from "@/components/views/Notifications";
 
-const NotifikasiPage = () => {
+const NotificationsPage = () => {
     return (
         <PublicLayout title="TixLy | Notifikasi">
-            <ComingSoon stage="W4" />
+            <Notifications />
         </PublicLayout>
     )
 }
 
-export default NotifikasiPage
+export default NotificationsPage

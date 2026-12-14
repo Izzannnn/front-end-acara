@@ -1,10 +1,10 @@
 import PublicLayout from "@/components/layouts/PublicLayout";
-import ComingSoon from "@/components/views/ComingSoon";
+import Tickets from "@/components/views/Tickets";
 
 const TiketSayaPage = () => {
     return (
         <PublicLayout title="TixLy | Tiket Saya">
-            <ComingSoon stage="W4" />
+            <Tickets />
         </PublicLayout>
     )
 }

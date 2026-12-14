@@ -68,6 +68,8 @@ const useCheckout = () => {
         onSuccess: (order) => {
             void queryClient.invalidateQueries({ queryKey: eventKeys.all });
             void queryClient.invalidateQueries({ queryKey: ["points"] });
+            void queryClient.invalidateQueries({ queryKey: ["me"] });
+            void queryClient.invalidateQueries({ queryKey: ["orders"] });
             // Pindah dari halaman checkout: refresh/back tidak bisa membuat order kedua.
             void router.replace(
                 order.status === "pending" ? `/payment-status/${order.orderCode}?pay=1` : `/payment-status/${order.orderCode}`,

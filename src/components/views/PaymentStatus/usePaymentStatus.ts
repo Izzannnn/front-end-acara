@@ -32,6 +32,8 @@ const usePaymentStatus = () => {
         await queryClient.invalidateQueries({ queryKey: detailKey });
         void queryClient.invalidateQueries({ queryKey: eventKeys.all });
         void queryClient.invalidateQueries({ queryKey: ["points"] });
+        void queryClient.invalidateQueries({ queryKey: ["me"] });
+        void queryClient.invalidateQueries({ queryKey: ["orders"] });
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [queryClient, orderCode, viewerKey]);
 

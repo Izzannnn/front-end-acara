@@ -7,11 +7,12 @@ interface PropTypes {
     eventTitle: string;
     isWishlisted?: boolean;
     className?: string;
+    onChange?: (liked: boolean) => void;
 }
 
 const WishlistButton = (props: PropTypes) => {
-    const { eventId, eventTitle, isWishlisted, className } = props;
-    const { liked, toggle, isPending, isVisible } = useWishlistToggle(eventId, isWishlisted);
+    const { eventId, eventTitle, isWishlisted, className, onChange } = props;
+    const { liked, toggle, isPending, isVisible } = useWishlistToggle(eventId, isWishlisted, onChange);
     if (!isVisible) return null;
 
     return (

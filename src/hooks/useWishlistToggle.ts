@@ -9,7 +9,7 @@ import useViewer from "./useViewer";
 
 // ❤️ optimistic: tampilan langsung berubah, dikembalikan bila request gagal,
 // lalu semua query acara di-refresh supaya Home, Detail, dan Wishlist konsisten.
-const useWishlistToggle = (eventId: string, initial: boolean | undefined) => {
+const useWishlistToggle = (eventId: string, initial: boolean | undefined, onChange?: (liked: boolean) => void) => {
     const router = useRouter();
     const queryClient = useQueryClient();
     const { user, isMember } = useViewer();
@@ -19,9 +19,13 @@ const useWishlistToggle = (eventId: string, initial: boolean | undefined) => {
 
     const mutation = useMutation({
         mutationFn: (next: boolean) => (next ? wishlistServices.add(eventId) : wishlistServices.remove(eventId)),
-        onMutate: (next) => setLiked(next),
+        onMutate: (next) => {
+            setLiked(next);
+            onChange?.(next);
+        },
         onError: (error, next) => {
             setLiked(!next);
+            onChange?.(!next);
             toast.error(getErrorMessage(error, "Gagal memperbarui wishlist."));
         },
         onSettled: () => queryClient.invalidateQueries({ queryKey: eventKeys.all }),

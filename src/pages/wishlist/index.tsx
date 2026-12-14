@@ -1,10 +1,10 @@
 import PublicLayout from "@/components/layouts/PublicLayout";
-import ComingSoon from "@/components/views/ComingSoon";
+import Wishlist from "@/components/views/Wishlist";
 
 const WishlistPage = () => {
     return (
         <PublicLayout title="TixLy | Wishlist">
-            <ComingSoon stage="W4" />
+            <Wishlist />
         </PublicLayout>
     )
 }

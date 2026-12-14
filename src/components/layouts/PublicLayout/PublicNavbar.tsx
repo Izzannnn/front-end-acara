@@ -15,10 +15,11 @@ import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useState } from "react";
-import { FiBell } from "react-icons/fi";
 import Logo from "@/components/commons/Logo";
+import NotificationBell from "@/components/commons/NotificationBell";
 import UserAvatar from "@/components/commons/UserAvatar";
 import Button from "@/components/ui/Button";
+import useMe from "@/hooks/useMe";
 import { logout } from "@/libs/auth/client-state";
 import { SessionExtended, UserExtended } from "@/types/Auth";
 import { cn } from "@/utils/cn";
@@ -35,6 +36,10 @@ const PublicNavbar = () => {
     const isMember = Boolean(user && user.role !== "admin");
     const items = isMember ? MEMBER_NAV : GUEST_NAV;
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    // Nama/foto/poin terbaru dari GET /auth/me; session login jadi cadangan selama memuat.
+    const me = useMe().data;
+    const fullname = me?.fullname ?? user?.fullname;
+    const picture = me?.profilePicture ?? user?.profilePicture;
     const loginHref = `/auth/login?callbackUrl=${encodeURIComponent(router.asPath)}`;
 
     return (
@@ -76,19 +81,13 @@ const PublicNavbar = () => {
                     <>
                         {isMember && (
                             <NavbarItem>
-                                <Link
-                                    href="/notifications"
-                                    aria-label="Notifikasi"
-                                    className="grid h-10 w-10 place-items-center rounded-xl text-xl text-ink hover:bg-sand"
-                                >
-                                    <FiBell aria-hidden="true" />
-                                </Link>
+                                <NotificationBell />
                             </NavbarItem>
                         )}
                         <Dropdown placement="bottom-end">
                             <DropdownTrigger>
                                 <button type="button" aria-label="Menu akun" className="rounded-full">
-                                    <UserAvatar name={user.fullname} src={user.profilePicture} className="h-9 w-9" />
+                                    <UserAvatar name={fullname} src={picture} className="h-9 w-9" />
                                 </button>
                             </DropdownTrigger>
                             <DropdownMenu
@@ -98,8 +97,11 @@ const PublicNavbar = () => {
                                 }}
                             >
                                 <DropdownItem key="identity" isReadOnly textValue="Akun" className="cursor-default opacity-100">
-                                    <p className="font-semibold">{user.fullname}</p>
+                                    <p className="font-semibold">{fullname}</p>
                                     <p className="text-xs text-[#6F6256]">@{user.username}</p>
+                                    {isMember && me && (
+                                        <p className="mt-1 text-xs font-semibold text-brand">{me.points.toLocaleString("id-ID")} poin</p>
+                                    )}
                                 </DropdownItem>
                                 {isMember ? (
                                     <DropdownItem key="profile" href="/profile">

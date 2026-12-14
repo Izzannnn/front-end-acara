@@ -11,6 +11,7 @@ import { formatEventDateTime, formatRupiah } from "@/utils/format";
 interface PropTypes {
     event: IEventCard;
     priority?: boolean;
+    onWishlistChange?: (liked: boolean) => void;
 }
 
 export const artistSummary = (event: IEventCard) => {
@@ -20,7 +21,7 @@ export const artistSummary = (event: IEventCard) => {
 };
 
 const EventCard = (props: PropTypes) => {
-    const { event, priority } = props;
+    const { event, priority, onWishlistChange } = props;
     const badge = eventStatusBadge(event.labels);
 
     return (
@@ -42,6 +43,7 @@ const EventCard = (props: PropTypes) => {
                     eventId={event._id}
                     eventTitle={event.title}
                     isWishlisted={event.isWishlisted}
+                    onChange={onWishlistChange}
                     className="absolute right-3 top-3 z-10"
                 />
             </div>

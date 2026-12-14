@@ -1,12 +1,12 @@
 import PublicLayout from "@/components/layouts/PublicLayout";
-import ComingSoon from "@/components/views/ComingSoon";
+import Profile from "@/components/views/Profile";
 
-const ProfilPage = () => {
+const ProfilePage = () => {
     return (
         <PublicLayout title="TixLy | Profil">
-            <ComingSoon stage="W4" />
+            <Profile />
         </PublicLayout>
     )
 }
 
-export default ProfilPage
+export default ProfilePage
