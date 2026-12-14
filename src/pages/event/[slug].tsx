@@ -6,6 +6,7 @@ import eventServices from "@/services/event.service";
 import { IEventDetail } from "@/types/Event";
 import { getErrorStatus } from "@/utils/error";
 import { formatEventDateTime } from "@/utils/format";
+import { isCloudinaryUrl } from "@/utils/image";
 
 interface PropTypes {
     event: IEventDetail;
@@ -20,7 +21,7 @@ const EventDetailPage = (props: PropTypes) => {
                 <meta property="og:type" content="website" />
                 <meta property="og:title" content={event.title} />
                 <meta property="og:description" content={description} />
-                {event.poster && <meta property="og:image" content={event.poster} />}
+                {isCloudinaryUrl(event.poster) && <meta property="og:image" content={event.poster} />}
                 <meta name="twitter:card" content="summary_large_image" />
             </Head>
             <EventDetail initialEvent={event} />

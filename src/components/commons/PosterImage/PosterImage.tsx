@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { FiImage } from "react-icons/fi";
 import { cn } from "@/utils/cn";
+import { isCloudinaryUrl } from "@/utils/image";
 
 interface PropTypes {
     src?: string | null;
@@ -11,15 +12,12 @@ interface PropTypes {
     priority?: boolean;
 }
 
-const CLOUDINARY = /^https:\/\/res\.cloudinary\.com\//;
-
-// Gambar Cloudinary lewat next/image. URL lain (data lama/tes) ditampilkan tanpa optimasi;
-// gambar rusak atau kosong diganti placeholder.
+// Gambar Cloudinary lewat next/image. URL lain, gambar rusak, atau kosong diganti placeholder.
 const PosterImage = (props: PropTypes) => {
     const { src, alt, sizes, className, priority } = props;
     const [failed, setFailed] = useState(false);
 
-    if (!src || failed) {
+    if (!isCloudinaryUrl(src) || failed) {
         return (
             <div className={cn("grid h-full w-full place-items-center bg-sand text-3xl text-[#B5A797]", className)} role="img" aria-label={alt}>
                 <FiImage aria-hidden="true" />
@@ -34,7 +32,6 @@ const PosterImage = (props: PropTypes) => {
             fill
             sizes={sizes}
             priority={priority}
-            unoptimized={!CLOUDINARY.test(src)}
             onError={() => setFailed(true)}
             className={cn("object-cover", className)}
         />

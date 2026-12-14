@@ -4,7 +4,7 @@ import { JWTExtended } from "./types/Auth";
 import { getToken } from "next-auth/jwt";
 import environment from "./config/environment";
 import { isAccessTokenExpired } from "./utils/auth-errors";
-import { ADMIN_HOME_PATH, DEFAULT_MEMBER_PATH, homeForRole } from "./utils/redirect";
+import { ADMIN_HOME_PATH, homeForRole } from "./utils/redirect";
 
 const MEMBER_ONLY = ["/checkout", "/payment-status", "/tickets", "/rewards", "/wishlist", "/profile", "/notifications"];
 
@@ -35,7 +35,8 @@ export async function middleware(request:NextRequest) {
 
     if (isUnder(pathname, "/admin")) {
         if (!user) return redirectToLogin();
-        if (user.role !== "admin") return redirectTo(DEFAULT_MEMBER_PATH);
+        // Member di URL admin: halaman 403 (bukan diam-diam dialihkan).
+        if (user.role !== "admin") return NextResponse.rewrite(new URL("/403", request.url), { status: 403 });
         if (pathname === "/admin") return redirectTo(ADMIN_HOME_PATH);
         return NextResponse.next();
     }

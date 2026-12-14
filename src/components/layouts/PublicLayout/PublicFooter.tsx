@@ -5,6 +5,7 @@ import environment from "@/config/environment";
 const LINKS = [
     { label: "Event", href: "/home" },
     { label: "Panduan", href: "/panduan" },
+    { label: "FAQ", href: "/faq" },
     { label: "Syarat & Ketentuan", href: "/syarat-ketentuan" },
     { label: "Kebijakan Privasi", href: "/kebijakan-privasi" },
 ];

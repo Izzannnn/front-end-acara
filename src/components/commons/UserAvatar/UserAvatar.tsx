@@ -1,4 +1,5 @@
 import { Avatar } from "@nextui-org/react";
+import { isCloudinaryUrl } from "@/utils/image";
 
 interface PropTypes {
     name?: string;
@@ -6,8 +7,8 @@ interface PropTypes {
     className?: string;
 }
 
-// Backend memberi "user.jpg" (bukan URL) untuk akun tanpa foto: tampilkan inisial.
-export const avatarSrc = (src?: string) => (src && /^https?:\/\//.test(src) ? src : undefined);
+// Backend memberi "user.jpg" (bukan URL) untuk akun tanpa foto: tampilkan inisial. Hanya URL Cloudinary yang dimuat.
+export const avatarSrc = (src?: string) => (isCloudinaryUrl(src) ? src : undefined);
 
 const UserAvatar = (props: PropTypes) => {
     const { name = "", src, className } = props;

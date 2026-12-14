@@ -6,6 +6,8 @@ const queryClient = new QueryClient({
         queries: {
             refetchOnWindowFocus: false,
             retry: false,
+            // Data dianggap segar 30 detik: pindah halaman tidak memicu request ulang. Mutasi tetap meng-invalidate.
+            staleTime: 30_000,
         },
     },
 });

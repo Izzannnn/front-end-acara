@@ -8,6 +8,7 @@ import { Inter, Outfit } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import queryClient from "@/libs/react-query/client";
 import SessionWatcher from "@/components/commons/SessionWatcher";
+import ErrorBoundary from "@/components/commons/ErrorBoundary";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -36,7 +37,10 @@ export default function App({ Component, pageProps: {session, ...pageProps} }: A
     `}</style>
     <SessionWatcher />
     <main className="font-sans">
+    {/* key per rute (bukan asPath): pindah halaman mereset error, ganti query/filter tidak me-remount. */}
+    <ErrorBoundary key={router.pathname}>
     <Component {...pageProps} />
+    </ErrorBoundary>
     </main>
     <Toaster
       position="top-center"

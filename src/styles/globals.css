@@ -6,6 +6,15 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Fokus keyboard selalu terlihat (komponen NextUI punya ring sendiri). */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #fb7221;
+  outline-offset: 2px;
+}
+
 ::selection {
   background-color: #fb7221;
   color: #fffbf6;

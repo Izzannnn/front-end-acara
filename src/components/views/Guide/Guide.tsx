@@ -3,7 +3,6 @@ import { FiCreditCard, FiLogIn, FiSearch, FiSmartphone, FiTag } from "react-icon
 import { BsQrCodeScan } from "react-icons/bs";
 import Button from "@/components/ui/Button";
 
-// Kerangka Panduan (W2). Isi final dan FAQ di W6.
 const STEPS = [
     { icon: FiSearch, title: "Cari acara", text: "Buka halaman Event, cari nama acara atau artis, lalu saring berdasarkan kota, tanggal, dan genre." },
     { icon: FiTag, title: "Pilih tiket", text: "Di halaman acara, buka tab Tiket dan pilih jenis serta jumlah tiket sesuai batas per transaksi." },
@@ -37,9 +36,16 @@ const Guide = () => (
             ))}
         </ol>
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-8 rounded-2xl bg-sand p-5 text-sm text-[#5C5045]">
+            <p><span className="font-semibold text-ink">Penting:</span> tiket yang sudah dibayar tidak bisa di-refund, kecuali acara dibatalkan. Detailnya ada di <Link href="/syarat-ketentuan" className="font-semibold underline hover:text-brand">Syarat dan Ketentuan</Link>.</p>
+        </div>
+
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Button as={Link} href="/home" size="lg">
                 Cari Event
+            </Button>
+            <Button as={Link} href="/faq" size="lg" variant="secondary">
+                Baca FAQ
             </Button>
         </div>
     </div>

@@ -6,6 +6,7 @@ import { eventStatusBadge, ticketQtyLimit, buyDisabledReason, encodeCheckoutItem
 import { maxRedeemablePoints, priceOrder, secondsLeft, formatCountdown } from "../src/utils/order.ts";
 import { isValidPhone, normalizePhone, avatarFileError, notificationHref } from "../src/utils/member.ts";
 import { rangeError, rangeParams } from "../src/utils/admin.ts";
+import { isCloudinaryUrl } from "../src/utils/image.ts";
 import { formatRupiah, formatEventDateTime, dateInputToIso, zonedInputToIso, isoToZonedInput } from "../src/utils/format.ts";
 
 // callbackUrl: contoh jahat harus jatuh ke /home
@@ -131,5 +132,13 @@ assert.equal(rangeError("2026-12-01", ""), "Isi tanggal awal dan akhir");
 assert.equal(rangeError("", "2026-12-01"), "Isi tanggal awal dan akhir");
 assert.equal(rangeError("2026-12-31", "2026-12-01"), "Tanggal awal setelah tanggal akhir");
 assert.equal(rangeError("2026-12-01", "2026-12-01"), "");
+
+// W6: gambar hanya dari Cloudinary
+assert.equal(isCloudinaryUrl("https://res.cloudinary.com/demo/image/upload/a.jpg"), true);
+assert.equal(isCloudinaryUrl("http://res.cloudinary.com/demo/a.jpg"), false);
+assert.equal(isCloudinaryUrl("https://res.cloudinary.com.evil.test/a.jpg"), false);
+assert.equal(isCloudinaryUrl("https://picsum.photos/800/600"), false);
+assert.equal(isCloudinaryUrl("user.jpg"), false);
+assert.equal(isCloudinaryUrl(null), false);
 
 console.log("check-utils: semua OK");

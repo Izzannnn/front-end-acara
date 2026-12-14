@@ -11,6 +11,7 @@ import Card from "@/components/ui/Card";
 import { IEventDetail } from "@/types/Event";
 import { buyDisabledReason, eventStatusBadge } from "@/utils/event";
 import { formatEventDateTime, formatRupiah } from "@/utils/format";
+import { isCloudinaryUrl } from "@/utils/image";
 import EventGallery from "./EventGallery";
 import ShareButtons from "./ShareButtons";
 import TicketSelector from "./TicketSelector";
@@ -70,9 +71,9 @@ const EventDetail = (props: PropTypes) => {
                 </div>
 
                 <div className="mt-4 flex items-center gap-3 text-sm">
-                    {event.organizerLogo && (
+                    {isCloudinaryUrl(event.organizerLogo) && (
                         <span className="relative h-10 w-10 overflow-hidden rounded-xl border-2 border-ink bg-white">
-                            <Image src={event.organizerLogo} alt="" fill sizes="40px" className="object-contain" unoptimized={!event.organizerLogo.startsWith("https://res.cloudinary.com/")} />
+                            <Image src={event.organizerLogo} alt="" fill sizes="40px" className="object-contain" />
                         </span>
                     )}
                     <span className="text-[#6F6256]">
