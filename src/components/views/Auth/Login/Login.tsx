@@ -19,10 +19,10 @@ const Login = () => {
         <div className="flex w-full flex-col lg:flex-row items-center justify-center gap-10 lg:gap-20">
             <div className="flex w-full lg:w-1/3 flex-col items-center justify-center gap-10">
                 <Image
-                    src="/images/general/logo.svg"
-                    alt="logo"
+                    src="/images/general/logo.png"
+                    alt="TixLy"
                     width={180}
-                    height={180}
+                    height={109}
                 />
                 <Image
                     src="/images/illustrations/login.svg"

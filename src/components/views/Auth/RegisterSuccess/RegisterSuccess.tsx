@@ -9,10 +9,10 @@ const RegisterSucces = () => {
         <div className="flex w-full flex-col items-center justify-center gap-10 p-4">
             <div className="flex flex-col items-center justify-center gap-10">
                 <Image
-                    src="/images/general/logo.svg"
-                    alt="logo"
+                    src="/images/general/logo.png"
+                    alt="TixLy"
                     width={180}
-                    height={180}
+                    height={109}
                 />
 
                 <Image

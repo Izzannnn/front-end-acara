@@ -16,7 +16,7 @@ const PageHead = (props: PropTypes) => {
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>{title}</title>
       <meta name="description" content={description} />
-      <link rel="icon" href="/images/general/logo.svg" type="image/svg+xml" />
+      <link rel="icon" href="/images/general/icon.png" type="image/png" />
     </Head>
   );
 };
