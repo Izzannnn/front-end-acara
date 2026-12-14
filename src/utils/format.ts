@@ -34,3 +34,16 @@ export const dateInputToIso = (value: string, edge: "start" | "end"): string | u
     const day = dayjs.tz(value, EVENT_TIMEZONES.WIB);
     return (edge === "start" ? day.startOf("day") : day.endOf("day")).toISOString();
 };
+
+const zoneName = (tz: string) => EVENT_TIMEZONES[(tz in EVENT_TIMEZONES ? tz : "WIB") as EventTimezone];
+
+// Input datetime-local ("YYYY-MM-DDTHH:mm") dibaca di zona acara -> ISO UTC. Kosong/tidak valid -> null.
+export const zonedInputToIso = (value: string, tz: string): string | null => {
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return null;
+    const parsed = dayjs.tz(value, "YYYY-MM-DDTHH:mm", zoneName(tz));
+    return parsed.isValid() ? parsed.toISOString() : null;
+};
+
+// ISO -> nilai datetime-local di zona acara (untuk mengisi form edit).
+export const isoToZonedInput = (value: string | null | undefined, tz: string): string =>
+    value ? dayjs(value).tz(zoneName(tz)).format("YYYY-MM-DDTHH:mm") : "";

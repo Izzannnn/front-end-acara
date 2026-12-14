@@ -5,7 +5,7 @@ import { toLoginErrorCode, jwtExpiresAt, isAccessTokenExpired } from "../src/uti
 import { eventStatusBadge, ticketQtyLimit, buyDisabledReason, encodeCheckoutItems, decodeCheckoutItems } from "../src/utils/event.ts";
 import { maxRedeemablePoints, priceOrder, secondsLeft, formatCountdown } from "../src/utils/order.ts";
 import { isValidPhone, normalizePhone, avatarFileError, notificationHref } from "../src/utils/member.ts";
-import { formatRupiah, formatEventDateTime, dateInputToIso } from "../src/utils/format.ts";
+import { formatRupiah, formatEventDateTime, dateInputToIso, zonedInputToIso, isoToZonedInput } from "../src/utils/format.ts";
 
 // callbackUrl: contoh jahat harus jatuh ke /home
 const evil = [
@@ -112,5 +112,13 @@ assert.equal(notificationHref({ ...n, link: "//evil.com" }), "/tickets/ORD-1");
 assert.equal(notificationHref({ ...n, type: "order_created", link: "" }), "/payment-status/ORD-1");
 assert.equal(notificationHref({ type: "event_cancelled", link: "", refType: "event", orderCode: null, eventSlug: "konser-a" }), "/event/konser-a");
 assert.equal(notificationHref({ type: "announcement", link: "", refType: null, orderCode: null, eventSlug: null }), "/notifications");
+
+// form acara admin: jam dibaca di zona acara
+assert.equal(zonedInputToIso("2026-12-20T19:00", "WIB"), "2026-12-20T12:00:00.000Z");
+assert.equal(zonedInputToIso("2026-12-20T19:00", "WITA"), "2026-12-20T11:00:00.000Z");
+assert.equal(zonedInputToIso("2026-12-20T19:00", "WIT"), "2026-12-20T10:00:00.000Z");
+assert.equal(zonedInputToIso("", "WIB"), null);
+assert.equal(isoToZonedInput("2026-12-20T11:00:00.000Z", "WITA"), "2026-12-20T19:00");
+assert.equal(isoToZonedInput(null, "WIB"), "");
 
 console.log("check-utils: semua OK");
