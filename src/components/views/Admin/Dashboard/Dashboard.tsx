@@ -14,34 +14,13 @@ import useViewer from "@/hooks/useViewer";
 import adminServices from "@/services/admin.service";
 import { getErrorMessage } from "@/utils/error";
 import { formatDateTime, formatEventDate, formatRupiah } from "@/utils/format";
+import { axisLabel, num, ORDER_STATUS, shortRupiah, Stat } from "../shared";
 
 const PERIODS = [
     { key: "7d", label: "7 hari" },
     { key: "30d", label: "30 hari" },
     { key: "monthly", label: "Bulanan" },
 ];
-const ORDER_STATUS: Record<string, { label: string; tone: "brand" | "warning" | "danger" | "neutral" }> = {
-    paid: { label: "Lunas", tone: "brand" },
-    pending: { label: "Pending", tone: "warning" },
-    expired: { label: "Kedaluwarsa", tone: "neutral" },
-    failed: { label: "Gagal", tone: "danger" },
-};
-const num = (n: number) => n.toLocaleString("id-ID");
-const shortRupiah = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)} M` : n >= 1e6 ? `${(n / 1e6).toFixed(1)} jt` : n >= 1e3 ? `${Math.round(n / 1e3)} rb` : String(n));
-// key: "YYYY-MM-DD" (harian) atau "YYYY-MM" (bulanan), WIB dari backend.
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-const axisLabel = (key: string) => {
-    const [y, m, d] = key.split("-");
-    return d ? `${Number(d)} ${MONTHS[Number(m) - 1]}` : `${MONTHS[Number(m) - 1]} ${y.slice(2)}`;
-};
-
-const Stat = ({ label, value, warn }: { label: string; value: string; warn?: boolean }) => (
-    <Card calm className={`p-4 ${warn ? "border-warning bg-warning-50" : ""}`}>
-        <p className="text-xs font-medium text-[#6F6256]">{label}</p>
-        <p className="mt-1 font-display text-2xl font-bold">{value}</p>
-    </Card>
-);
-
 const Dashboard = () => {
     const { isReady } = useViewer();
     const [period, setPeriod] = useState("7d");

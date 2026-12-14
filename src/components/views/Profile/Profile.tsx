@@ -186,3 +186,4 @@ const Profile = () => {
 };
 
 export default Profile;
+export { AvatarForm, PasswordForm, ProfileForm };

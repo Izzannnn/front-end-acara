@@ -1,6 +1,10 @@
 import instance from "@/libs/axios/instance";
-import { IAdminEventCard, IAdminEventDetail, IAdminMaster, IAdminTicketType, IDashboard, IEventPayload, ITicketTypePayload, MasterKind } from "@/types/Admin";
-import { IListResponse } from "@/types/Event";
+import {
+    AnnouncementTarget, IAdminEventCard, IAdminEventDetail, IAdminMaster, IAdminOrder, IAdminOrderDetail, IAdminTicketType, IAdminUser, IAdminUserOrder,
+    IAnnouncement, IDashboard, IEventPayload, IFinanceEventDetail, IFinanceEventRow, IFinanceSummary, IScanResult, IScanSummary, ISettings,
+    ITicketTypePayload, MasterKind,
+} from "@/types/Admin";
+import { IListResponse, IPagination } from "@/types/Event";
 
 const ADMIN = "/admin";
 
@@ -39,6 +43,32 @@ const adminServices = {
     updateMaster: (kind: MasterKind, id: string, payload: Partial<IAdminMaster>) => instance.put(`${ADMIN}/${kind}/${id}`, payload),
     setMasterActive: (kind: MasterKind, id: string, isActive: boolean) => instance.patch(`${ADMIN}/${kind}/${id}/status`, { isActive }),
     removeMaster: (kind: MasterKind, id: string) => instance.delete(`${ADMIN}/${kind}/${id}`),
+
+    orders: (params: Record<string, string | number>) => instance.get<IListResponse<IAdminOrder>>(`${ADMIN}/orders`, { params }),
+    order: (id: string) => instance.get<{ data: IAdminOrderDetail }>(`${ADMIN}/orders/${id}`),
+
+    financeSummary: (params: Record<string, string>) => instance.get<{ data: IFinanceSummary }>(`${ADMIN}/finance/summary`, { params }),
+    financeEvents: (params: Record<string, string | number>) => instance.get<IListResponse<IFinanceEventRow>>(`${ADMIN}/finance/events`, { params }),
+    financeEvent: (id: string, params: Record<string, string>) => instance.get<{ data: IFinanceEventDetail }>(`${ADMIN}/finance/events/${id}`, { params }),
+    // Blob karena butuh token (tidak bisa lewat <a href>). Nama file dari Content-Disposition.
+    financeExport: (params: Record<string, string>) =>
+        instance.get<Blob>(`${ADMIN}/finance/export`, { params, responseType: "blob", timeout: 60000 }),
+
+    scan: (eventId: string, code: string) => instance.post<{ data: IScanResult }>(`${ADMIN}/scan/validate`, { eventId, code }),
+    scanSummary: (eventId: string) => instance.get<{ data: IScanSummary }>(`${ADMIN}/scan/summary/${eventId}`),
+
+    users: (params: Record<string, string | number>) => instance.get<IListResponse<IAdminUser>>(`${ADMIN}/users`, { params }),
+    user: (id: string, page: number) =>
+        instance.get<{ data: { user: IAdminUser; orders: IAdminUserOrder[] }; pagination: IPagination }>(`${ADMIN}/users/${id}`, { params: { page, limit: 5 } }),
+    setUserDisabled: (id: string, isDisabled: boolean) => instance.patch<{ data: IAdminUser }>(`${ADMIN}/users/${id}/status`, { isDisabled }),
+
+    announcements: (page: number) => instance.get<IListResponse<IAnnouncement>>(`${ADMIN}/announcements`, { params: { page, limit: 10 } }),
+    createAnnouncement: (payload: { title: string; message: string; target: AnnouncementTarget; eventId: string | null }) =>
+        instance.post<{ data: IAnnouncement }>(`${ADMIN}/announcements`, payload),
+    removeAnnouncement: (id: string) => instance.delete(`${ADMIN}/announcements/${id}`),
+
+    settings: () => instance.get<{ data: { settings: ISettings; updatedAt: string | null; updatedBy: { fullname: string } | null } }>(`${ADMIN}/settings`),
+    updateSettings: (payload: Partial<ISettings>) => instance.put(`${ADMIN}/settings`, payload),
 }
 
 export default adminServices

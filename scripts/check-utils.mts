@@ -5,6 +5,7 @@ import { toLoginErrorCode, jwtExpiresAt, isAccessTokenExpired } from "../src/uti
 import { eventStatusBadge, ticketQtyLimit, buyDisabledReason, encodeCheckoutItems, decodeCheckoutItems } from "../src/utils/event.ts";
 import { maxRedeemablePoints, priceOrder, secondsLeft, formatCountdown } from "../src/utils/order.ts";
 import { isValidPhone, normalizePhone, avatarFileError, notificationHref } from "../src/utils/member.ts";
+import { rangeError, rangeParams } from "../src/utils/admin.ts";
 import { formatRupiah, formatEventDateTime, dateInputToIso, zonedInputToIso, isoToZonedInput } from "../src/utils/format.ts";
 
 // callbackUrl: contoh jahat harus jatuh ke /home
@@ -120,5 +121,15 @@ assert.equal(zonedInputToIso("2026-12-20T19:00", "WIT"), "2026-12-20T10:00:00.00
 assert.equal(zonedInputToIso("", "WIB"), null);
 assert.equal(isoToZonedInput("2026-12-20T11:00:00.000Z", "WITA"), "2026-12-20T19:00");
 assert.equal(isoToZonedInput(null, "WIB"), "");
+
+// W5b: rentang tanggal laporan admin
+assert.deepEqual(rangeParams("", ""), {});
+assert.deepEqual(rangeParams("2026-12-01", ""), {});
+assert.deepEqual(rangeParams("2026-12-01", "2026-12-31"), { dateFrom: "2026-12-01", dateTo: "2026-12-31" });
+assert.equal(rangeError("", ""), "");
+assert.equal(rangeError("2026-12-01", ""), "Isi tanggal awal dan akhir");
+assert.equal(rangeError("", "2026-12-01"), "Isi tanggal awal dan akhir");
+assert.equal(rangeError("2026-12-31", "2026-12-01"), "Tanggal awal setelah tanggal akhir");
+assert.equal(rangeError("2026-12-01", "2026-12-01"), "");
 
 console.log("check-utils: semua OK");
