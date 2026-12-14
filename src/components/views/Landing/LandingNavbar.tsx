@@ -88,7 +88,7 @@ const LandingNavbar = () => {
               Login
             </Link>
             <Link
-              href="#event"
+              href="/home"
               className={cn(
                 primaryButton,
                 "group px-5 py-2.5 text-sm",
@@ -152,7 +152,7 @@ const LandingNavbar = () => {
 
           <div className="mt-8 flex flex-col gap-3">
             <Link
-              href="#event"
+              href="/home"
               onClick={handleNavigate}
               className={cn(
                 "inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-4 text-sm font-semibold text-white",

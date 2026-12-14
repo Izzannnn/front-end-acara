@@ -9,6 +9,9 @@ import {
   FiTag,
 } from "react-icons/fi";
 
+import Link from "next/link";
+
+import { useFeaturedEvents } from "@/hooks/useEventQueries";
 import { cn } from "@/utils/cn";
 
 import { Eyebrow } from "./LandingUI";
@@ -44,69 +47,58 @@ const FeatureLabel = (props: {
   );
 };
 
-const TRENDING_EVENTS = [
-  {
-    initial: "TG",
-    title: "Thank God It's Festival",
-    category: "Festival Musik",
-    className: "bg-brand text-white",
-  },
-  {
-    initial: "SS",
-    title: "Suara Senja",
-    category: "Seni & Budaya",
-    className: "bg-[#B94B2E] text-cream",
-  },
-  {
-    initial: "PK",
-    title: "Pasar Kreatif 07",
-    category: "Komunitas",
-    className: "bg-[#4C5F46] text-cream",
-  },
-];
+const TRENDING_COLORS = ["bg-brand text-white", "bg-[#B94B2E] text-cream", "bg-[#4C5F46] text-cream"];
 
+const initials = (title: string) =>
+  title.split(/\s+/).slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join("");
+
+// Tiga acara unggulan dari API; disembunyikan bila belum ada.
 const TrendingVisual = () => {
+  const { data } = useFeaturedEvents();
+  const events = (data ?? []).slice(0, 3);
+  if (events.length === 0) return null;
   return (
     <div className="mt-auto pt-7">
       <div className="mb-3 flex items-center justify-between">
         <p className="text-[9px] uppercase tracking-[0.16em] text-cream/45">
-          Trending minggu ini
+          Acara unggulan
         </p>
         <span className="rounded-full bg-[#1E3A2A] px-2.5 py-1 text-[9px] font-semibold text-[#79D99E]">
-          Paling dicari
+          Pilihan TixLy
         </span>
       </div>
       <div className="space-y-2">
-        {TRENDING_EVENTS.map((event) => (
-          <div
-            key={event.title}
+        {events.map((event, i) => (
+          <Link
+            href={`/event/${event.slug}`}
+            key={event._id}
             className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.04] px-3 py-2.5"
           >
             <span
               className={cn(
                 "grid h-9 w-9 shrink-0 place-items-center rounded-xl text-[9px] font-black tracking-[-0.02em]",
-                event.className,
+                TRENDING_COLORS[i % TRENDING_COLORS.length],
               )}
             >
-              {event.initial}
+              {initials(event.title)}
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-[11px] font-semibold text-cream">
                 {event.title}
               </p>
               <p className="mt-0.5 text-[9px] text-cream/45">
-                {event.category}
+                {event.genres[0]?.name ?? event.cityId?.name ?? ""}
               </p>
             </div>
             <FiArrowUpRight
               aria-hidden="true"
               className="h-3.5 w-3.5 shrink-0 text-cream/30"
             />
-          </div>
+          </Link>
         ))}
       </div>
       <p className="mt-3 text-[8px] uppercase tracking-[0.12em] text-cream/25">
-        Diperbarui setiap hari
+        Dipilih langsung oleh tim TixLy
       </p>
     </div>
   );
@@ -183,32 +175,32 @@ const LandingFeatures = () => {
 
             <div className="relative flex h-full flex-col">
               <FeatureLabel icon={FiTag} tone="light">
-                Promo &amp; voucher
+                Poin reward
               </FeatureLabel>
               <h3 className="mt-7 text-2xl font-bold tracking-[-0.03em] sm:text-[1.6rem]">
-                Harga terbaik untuk pengalaman seru.
+                Belanja tiket, kumpulkan poin.
               </h3>
               <p className="mt-3 max-w-[430px] text-[13px] leading-[1.8] text-white/75">
-                Klaim voucher, harga early bird, dan bundling tiket langsung
-                dari halaman event favoritmu.
+                Setiap pembelian tiket menambah poin. Pakai poinmu sebagai
+                potongan harga di pembelian berikutnya.
               </p>
 
               <div className="relative mt-auto pt-6">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/[0.07] px-4 py-2.5">
                     <span className="text-[10px] font-semibold text-white/80">
-                      Early bird otomatis di checkout
+                      Poin masuk setelah pembayaran berhasil
                     </span>
                     <span className="shrink-0 text-[9px] font-bold text-white/55">
-                      −15%
+                      +poin
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/[0.07] px-4 py-2.5">
                     <span className="text-[10px] font-semibold text-white/80">
-                      Bundling tiket untuk 2 orang
+                      Pakai poin langsung di halaman checkout
                     </span>
                     <span className="shrink-0 text-[9px] font-bold text-white/55">
-                      −20%
+                      −Rp
                     </span>
                   </div>
                 </div>
@@ -217,20 +209,20 @@ const LandingFeatures = () => {
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-white/55">
-                        Kode promo
+                        Saldo poin
                       </p>
                       <p className="mt-1.5 font-mono text-xl font-bold tracking-[0.14em]">
-                        TGIF25
+                        1.250
                       </p>
                     </div>
                     <span className="rounded-full bg-white px-3 py-1.5 text-[9px] font-bold text-brand">
-                      Hemat 25%
+                      Contoh
                     </span>
                   </div>
                   <div className="mt-4 border-t border-dashed border-white/25 pt-3">
                     <div className="flex items-center justify-between text-[9px] text-white/65">
-                      <span>Berlaku untuk semua kategori</span>
-                      <span>Sisa 2 hari</span>
+                      <span>Lihat riwayat di menu Rewards</span>
+                      <span>Semua acara</span>
                     </div>
                   </div>
                 </div>
@@ -243,11 +235,11 @@ const LandingFeatures = () => {
               Lagi populer
             </FeatureLabel>
             <h3 className="mt-7 text-2xl font-bold tracking-[-0.03em]">
-              Event yang sedang jadi sorotan.
+              Acara yang sedang jadi sorotan.
             </h3>
             <p className="mt-3 text-[13px] leading-[1.8] text-cream/60">
-              Temukan acara yang paling banyak dicari dan pastikan kamu tidak
-              ketinggalan.
+              Acara pilihan yang ditampilkan di halaman utama. Pastikan kamu
+              tidak ketinggalan.
             </p>
             <TrendingVisual />
           </article>

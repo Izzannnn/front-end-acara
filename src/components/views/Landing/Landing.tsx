@@ -3,8 +3,6 @@ import { MotionConfig } from "framer-motion";
 import PageHead from "@/components/commons/PageHead";
 import { cn } from "@/utils/cn";
 
-import LandingAudience from "./LandingAudience";
-import LandingCommunity from "./LandingCommunity";
 import LandingCta from "./LandingCta";
 import LandingEvents from "./LandingEvents";
 import LandingFeatures from "./LandingFeatures";
@@ -13,8 +11,6 @@ import { CustomCursor, KineticBand, ScrollProgress } from "./LandingFx";
 import LandingGuide from "./LandingGuide";
 import LandingHero from "./LandingHero";
 import LandingNavbar from "./LandingNavbar";
-import LandingOrganizer from "./LandingOrganizer";
-import LandingPartners from "./LandingPartners";
 import { Reveal } from "./LandingUI";
 
 const Landing = () => {
@@ -37,11 +33,6 @@ const Landing = () => {
           <LandingNavbar />
           <main>
             <LandingHero />
-            <LandingPartners />
-            <LandingAudience />
-            <Reveal>
-              <LandingCommunity />
-            </Reveal>
             <LandingEvents />
             <Reveal>
               <LandingFeatures />
@@ -51,7 +42,6 @@ const Landing = () => {
             <Reveal>
               <LandingCta />
             </Reveal>
-            <LandingOrganizer />
           </main>
           <LandingFooter />
         </div>

@@ -2,8 +2,8 @@
 import assert from "node:assert/strict";
 import { safeCallbackUrl, homeForRole } from "../src/utils/redirect.ts";
 import { toLoginErrorCode, jwtExpiresAt, isAccessTokenExpired } from "../src/utils/auth-errors.ts";
-import { eventStatusBadge } from "../src/utils/event.ts";
-import { formatRupiah, formatEventDateTime } from "../src/utils/format.ts";
+import { eventStatusBadge, ticketQtyLimit, buyDisabledReason, encodeCheckoutItems, decodeCheckoutItems } from "../src/utils/event.ts";
+import { formatRupiah, formatEventDateTime, dateInputToIso } from "../src/utils/format.ts";
 
 // callbackUrl: contoh jahat harus jatuh ke /home
 const evil = [
@@ -59,5 +59,27 @@ assert.equal(formatRupiah(150000).replace(/\s/g, " "), "Rp 150.000");
 assert.equal(formatEventDateTime("2026-12-20T12:00:00Z", "WIB"), "Min, 20 Des 2026 · 19.00 WIB");
 assert.equal(formatEventDateTime("2026-12-20T12:00:00Z", "WITA"), "Min, 20 Des 2026 · 20.00 WITA");
 assert.equal(formatEventDateTime("2026-12-20T16:30:00Z", "WIT"), "Sen, 21 Des 2026 · 01.30 WIT");
+
+// batas jumlah tiket
+assert.equal(ticketQtyLimit({ maxPerOrder: null, available: 100, onSale: true }, 0), 5);
+assert.equal(ticketQtyLimit({ maxPerOrder: 2, available: 100, onSale: true }, 0), 2);
+assert.equal(ticketQtyLimit({ maxPerOrder: null, available: 3, onSale: true }, 0), 3);
+assert.equal(ticketQtyLimit({ maxPerOrder: null, available: 100, onSale: true }, 4), 1);
+assert.equal(ticketQtyLimit({ maxPerOrder: 2, available: 100, onSale: true }, 5), 0);
+assert.equal(ticketQtyLimit({ maxPerOrder: null, available: 100, onSale: false }, 0), 0);
+assert.equal(buyDisabledReason({ cancelled: true }, false), "Acara dibatalkan.");
+assert.equal(buyDisabledReason({}, true), null);
+
+// pilihan checkout di URL
+const A = "6b157c59b548d4f29f20bd19", B = "6b157c59b548d4f29f20bd1a";
+assert.equal(encodeCheckoutItems({ [A]: 2, [B]: 0 }), `${A}:2`);
+assert.deepEqual(decodeCheckoutItems(`${A}:2,${B}:1`), [{ ticketTypeId: A, qty: 2 }, { ticketTypeId: B, qty: 1 }]);
+assert.deepEqual(decodeCheckoutItems(`${A}:0,xx:1,${B}:-1,${B}:abc`), []);
+assert.deepEqual(decodeCheckoutItems(undefined), []);
+
+// tanggal filter (kalender WIB)
+assert.equal(dateInputToIso("2026-12-20", "start"), "2026-12-19T17:00:00.000Z");
+assert.equal(dateInputToIso("2026-12-20", "end"), "2026-12-20T16:59:59.999Z");
+assert.equal(dateInputToIso("20-12-2026", "start"), undefined);
 
 console.log("check-utils: semua OK");

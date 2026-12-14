@@ -126,7 +126,7 @@ const LandingCta = () => {
 
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="#event"
+                  href="/home"
                   className={cn(
                     primaryButton,
                     focusRing,

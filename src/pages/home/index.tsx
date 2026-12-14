@@ -1,12 +1,12 @@
 import PublicLayout from "@/components/layouts/PublicLayout";
-import ComingSoon from "@/components/views/ComingSoon";
+import Home from "@/components/views/Home";
 
-const EventPage = () => {
+const HomePage = () => {
     return (
-        <PublicLayout title="TixLy | Event">
-            <ComingSoon stage="W2" />
+        <PublicLayout title="TixLy | Cari Acara Musik" description="Cari konser dan festival musik, lalu pesan tiketnya di TixLy.">
+            <Home />
         </PublicLayout>
     )
 }
 
-export default EventPage
+export default HomePage

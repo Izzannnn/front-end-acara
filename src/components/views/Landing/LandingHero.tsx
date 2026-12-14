@@ -212,27 +212,13 @@ const TRUST_AVATARS = [
   { initial: "S", className: "bg-[#F2D895] text-[#6B5213]" },
 ];
 
-type HeroRole = "penonton" | "organizer";
-
-const HERO_ROLES = {
-  penonton: {
-    tab: "Saya Penonton",
+const HERO_CONTENT = {
     title: "Cari acara seru, pesan tiketnya tanpa",
     mark: "ribet.",
     description:
       "Dari festival musik hingga pertemuan komunitas, temukan acara yang paling kamu tunggu. Pilih tiket, bayar dengan aman, dan langsung dapat e-ticket di TixLy.",
-    primary: { label: "Jelajahi Event", href: "#event" },
+    primary: { label: "Jelajahi Event", href: "/home" },
     secondary: { label: "Cara Pesan Tiket", href: "#panduan" },
-  },
-  organizer: {
-    tab: "Saya Organizer",
-    title: "Bikin event, jual tiket, pantau semuanya",
-    mark: "real-time.",
-    description:
-      "Halaman event gratis, dasbor penjualan langsung, kode promo, dan check-in pengunjung. Fokus ke acaranya, urusan tiket biar TixLy yang bantu.",
-    primary: { label: "Daftar sebagai Organizer", href: "/auth/register" },
-    secondary: { label: "Lihat Fitur Organizer", href: "#organizer" },
-  },
 };
 
 const FLAP_WORDS = ["KONSER", "FESTIVAL", "PAMERAN"];
@@ -297,8 +283,7 @@ const FlapBoard = () => {
 
 const LandingHero = () => {
   const scope = useRef<HTMLElement>(null);
-  const [role, setRole] = useState<HeroRole>("penonton");
-  const content = HERO_ROLES[role];
+  const content = HERO_CONTENT;
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), {
@@ -401,52 +386,7 @@ const LandingHero = () => {
               </span>
               <FlapBoard />
             </div>
-            <br />
-            <div
-              data-hero-item
-              role="tablist"
-              aria-label="Pilih peran"
-              className="inline-flex rounded-full border border-[#E7D9C9] bg-white/70 p-1 backdrop-blur"
-            >
-              {(Object.keys(HERO_ROLES) as HeroRole[]).map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  role="tab"
-                  aria-selected={role === key}
-                  onClick={() => setRole(key)}
-                  className={cn(
-                    "relative rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors",
-                    role === key
-                      ? "text-white"
-                      : "text-[#6F6256] hover:text-ink",
-                    focusRing,
-                  )}
-                >
-                  {role === key && (
-                    <motion.span
-                      layoutId="hero-role-pill"
-                      className="absolute inset-0 rounded-full bg-brand shadow-[0_10px_24px_-12px_rgba(251,114,33,0.9)]"
-                      transition={{
-                        type: "spring",
-                        stiffness: 420,
-                        damping: 34,
-                      }}
-                    />
-                  )}
-                  <span className="relative">{HERO_ROLES[key].tab}</span>
-                </button>
-              ))}
-            </div>
-
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={role}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -14 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              >
+            <div>
                 <h1 className="mt-7 max-w-[700px] font-display text-[clamp(2.5rem,6vw,4.7rem)] font-extrabold leading-[1.04] tracking-[-0.04em] text-ink [perspective:700px]">
                   {content.title.split(" ").map((word, i) => (
                     <Fragment key={`${word}-${i}`}>
@@ -502,8 +442,7 @@ const LandingHero = () => {
                     </Link>
                   </Magnetic>
                 </div>
-              </motion.div>
-            </AnimatePresence>
+            </div>
 
             <div
               data-hero-item

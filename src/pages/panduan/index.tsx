@@ -1,10 +1,10 @@
 import PublicLayout from "@/components/layouts/PublicLayout";
-import ComingSoon from "@/components/views/ComingSoon";
+import Guide from "@/components/views/Guide";
 
 const PanduanPage = () => {
     return (
-        <PublicLayout title="TixLy | Panduan">
-            <ComingSoon stage="W2" />
+        <PublicLayout title="TixLy | Panduan" description="Cara memesan tiket acara musik di TixLy.">
+            <Guide />
         </PublicLayout>
     )
 }

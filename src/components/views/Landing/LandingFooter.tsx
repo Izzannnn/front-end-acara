@@ -5,7 +5,6 @@ import {
   FiInstagram,
   FiMail,
   FiMapPin,
-  FiPhone,
   FiTwitter,
   FiYoutube,
 } from "react-icons/fi";
@@ -19,14 +18,12 @@ import { focusRing } from "./LandingUI";
 const NAVIGATION_LINKS = [
   { label: "Beranda", href: "#beranda" },
   { label: "Event", href: "#event" },
-  { label: "Komunitas", href: "#komunitas" },
   { label: "Panduan", href: "#panduan" },
-  { label: "Kerja Sama Organizer", href: "#organizer" },
   { label: "Tentang", href: "#tentang" },
 ];
 
 const ACCOUNT_LINKS = [
-  { label: "Tiket Saya", href: "/member/dashboard" },
+  { label: "Tiket Saya", href: "/tickets" },
   { label: "Masuk", href: "/auth/login" },
   { label: "Daftar", href: "/auth/register" },
 ];
@@ -162,19 +159,6 @@ const LandingFooter = () => {
                 </li>
                 </>
                 )}
-                <li>
-                  <a
-                    href="tel:+622112345678"
-                    className={cn(
-                      "inline-flex items-center gap-2 text-[13px] text-[#6F6256] transition-colors hover:text-brand",
-                      focusRing,
-                      "rounded",
-                    )}
-                  >
-                    <FiPhone aria-hidden="true" className="h-3.5 w-3.5" />
-                    (021) 1234-5678
-                  </a>
-                </li>
                 <li className="flex items-center gap-2 text-[13px] text-[#6F6256]">
                   <FiMapPin aria-hidden="true" className="h-3.5 w-3.5" />
                   Jakarta, Indonesia

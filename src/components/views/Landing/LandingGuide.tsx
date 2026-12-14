@@ -120,7 +120,7 @@ const LandingGuide = () => {
               e-ticket kapan saja dari ponselmu.
             </p>
             <Link
-              href="#event"
+              href="/home"
               className={cn(
                 "group mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-brand",
                 focusRing,

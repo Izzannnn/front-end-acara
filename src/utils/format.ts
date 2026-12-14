@@ -27,3 +27,10 @@ export const formatEventDate = (value: string | Date, tz: string): string =>
 // Waktu umum (riwayat, notifikasi) di zona WIB.
 export const formatDateTime = (value: string | Date): string =>
     `${toZone(value, "WIB").format("D MMM YYYY, HH.mm")} WIB`;
+
+// Input tanggal (YYYY-MM-DD, kalender WIB) ke batas ISO untuk filter dateFrom/dateTo backend (berdasarkan startAt).
+export const dateInputToIso = (value: string, edge: "start" | "end"): string | undefined => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
+    const day = dayjs.tz(value, EVENT_TIMEZONES.WIB);
+    return (edge === "start" ? day.startOf("day") : day.endOf("day")).toISOString();
+};
