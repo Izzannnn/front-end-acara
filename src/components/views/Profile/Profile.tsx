@@ -71,6 +71,7 @@ const AvatarForm = ({ me }: { me: IMe }) => {
 
     const upload = useMutation({
         mutationFn: async (f: File) => (await authServices.updateAvatar(f)).data.data,
+        onMutate: () => setError(""),
         onSuccess: (data) => {
             queryClient.setQueryData(meKey(viewerKey), data);
             setFile(null);
