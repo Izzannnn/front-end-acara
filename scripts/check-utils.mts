@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { safeCallbackUrl, homeForRole } from "../src/utils/redirect.ts";
 import { toLoginErrorCode, jwtExpiresAt, isAccessTokenExpired } from "../src/utils/auth-errors.ts";
 import { eventStatusBadge, ticketQtyLimit, buyDisabledReason, encodeCheckoutItems, decodeCheckoutItems } from "../src/utils/event.ts";
+import { maxRedeemablePoints, priceOrder, secondsLeft, formatCountdown } from "../src/utils/order.ts";
 import { formatRupiah, formatEventDateTime, dateInputToIso } from "../src/utils/format.ts";
 
 // callbackUrl: contoh jahat harus jatuh ke /home
@@ -81,5 +82,17 @@ assert.deepEqual(decodeCheckoutItems(undefined), []);
 assert.equal(dateInputToIso("2026-12-20", "start"), "2026-12-19T17:00:00.000Z");
 assert.equal(dateInputToIso("2026-12-20", "end"), "2026-12-20T16:59:59.999Z");
 assert.equal(dateInputToIso("20-12-2026", "start"), undefined);
+
+// poin & harga (sama dengan backend check-utils)
+const rules = { pointValueRupiah: 10, maxPointsRedeemPercent: 50, rupiahPerPointEarned: 1000 };
+assert.equal(maxRedeemablePoints(100000, 999999, rules), 5000);
+assert.equal(maxRedeemablePoints(100000, 1200, rules), 1200);
+assert.equal(maxRedeemablePoints(99999, 999999, rules), 4999);
+assert.equal(maxRedeemablePoints(0, 500, rules), 0);
+assert.deepEqual(priceOrder(200000, 1000, rules), { subtotal: 200000, pointsUsed: 1000, discount: 10000, total: 190000, pointsEarned: 190 });
+assert.equal(secondsLeft("2026-01-01T00:10:00Z", Date.parse("2026-01-01T00:00:00Z")), 600);
+assert.equal(secondsLeft("2026-01-01T00:00:00Z", Date.parse("2026-01-01T00:10:00Z")), 0);
+assert.equal(secondsLeft(undefined), 0);
+assert.equal(formatCountdown(605), "10:05");
 
 console.log("check-utils: semua OK");

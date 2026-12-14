@@ -1,12 +1,12 @@
 import PublicLayout from "@/components/layouts/PublicLayout";
-import ComingSoon from "@/components/views/ComingSoon";
+import PaymentStatus from "@/components/views/PaymentStatus";
 
-const StatusPembayaranPage = () => {
+const PaymentStatusPage = () => {
     return (
         <PublicLayout title="TixLy | Status Pembayaran">
-            <ComingSoon stage="W3" />
+            <PaymentStatus />
         </PublicLayout>
     )
 }
 
-export default StatusPembayaranPage
+export default PaymentStatusPage

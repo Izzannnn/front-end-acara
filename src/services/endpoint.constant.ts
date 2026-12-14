@@ -4,6 +4,8 @@ const endpoint = {
     GENRES: '/genres',
     CITIES: '/cities',
     WISHLIST: '/wishlist',
+    ORDERS: '/orders',
+    POINTS: '/points',
 }
 
 export default endpoint
