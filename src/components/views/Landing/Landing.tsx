@@ -1,5 +1,4 @@
 import { MotionConfig } from "framer-motion";
-import { Outfit } from "next/font/google";
 
 import PageHead from "@/components/commons/PageHead";
 import { cn } from "@/utils/cn";
@@ -18,13 +17,6 @@ import LandingOrganizer from "./LandingOrganizer";
 import LandingPartners from "./LandingPartners";
 import { Reveal } from "./LandingUI";
 
-// satu font untuk judul & isi
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-display",
-});
-
 const Landing = () => {
   return (
     <>
@@ -36,9 +28,8 @@ const Landing = () => {
       <MotionConfig reducedMotion="user">
         <div
           className={cn(
-            outfit.variable,
-            outfit.className,
-            "landing-root min-h-screen bg-cream text-ink",
+            // Outfit dimuat global di _app (--font-display); landing memakainya untuk judul & isi.
+            "landing-root font-display min-h-screen bg-cream text-ink",
           )}
         >
           <ScrollProgress />

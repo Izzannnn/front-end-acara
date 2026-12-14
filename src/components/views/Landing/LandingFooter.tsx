@@ -11,6 +11,7 @@ import {
 } from "react-icons/fi";
 
 import Logo from "@/components/commons/Logo";
+import environment from "@/config/environment";
 import { cn } from "@/utils/cn";
 
 import { focusRing } from "./LandingUI";
@@ -139,14 +140,16 @@ const LandingFooter = () => {
                 Bantuan
               </h3>
               <ul className="mt-4 space-y-3">
+                {environment.CONTACT_EMAIL && (
+                <>
                 <li>
-                  <FooterLink href="mailto:hak@hubaduan.id?subject=Bantuan%20TixLy">
+                  <FooterLink href={`mailto:${environment.CONTACT_EMAIL}?subject=Bantuan%20TixLy`}>
                     Pusat Bantuan
                   </FooterLink>
                 </li>
                 <li>
                   <a
-                    href="mailto:hak@hubaduan.id"
+                    href={`mailto:${environment.CONTACT_EMAIL}`}
                     className={cn(
                       "inline-flex items-center gap-2 text-[13px] text-[#6F6256] transition-colors hover:text-brand",
                       focusRing,
@@ -154,9 +157,11 @@ const LandingFooter = () => {
                     )}
                   >
                     <FiMail aria-hidden="true" className="h-3.5 w-3.5" />
-                    hak@hubaduan.id
+                    {environment.CONTACT_EMAIL}
                   </a>
                 </li>
+                </>
+                )}
                 <li>
                   <a
                     href="tel:+622112345678"

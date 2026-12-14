@@ -1,9 +1,14 @@
-import {  NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server"
 import { JWTExtended } from "./types/Auth";
 import { getToken } from "next-auth/jwt";
-import { env } from "process";
 import environment from "./config/environment";
+import { isAccessTokenExpired } from "./utils/auth-errors";
+import { ADMIN_HOME_PATH, DEFAULT_MEMBER_PATH, homeForRole } from "./utils/redirect";
+
+const MEMBER_ONLY = ["/checkout", "/payment-status", "/tickets", "/rewards", "/wishlist", "/profile", "/notifications"];
+
+const isUnder = (pathname: string, base: string) => pathname === base || pathname.startsWith(`${base}/`);
 
 export async function middleware(request:NextRequest) {
     const token: JWTExtended | null = await getToken({
@@ -11,43 +16,50 @@ export async function middleware(request:NextRequest) {
         secret: environment.AUTH_SECRET
     })
 
-    const { pathname } = request.nextUrl;
+    // Role dibaca dari sesi (disalin saat login). Ini hanya untuk navigasi; backend tetap
+    // menolak dengan 401/403 bila role atau status akun sudah berubah.
+    const user = token?.user && !isAccessTokenExpired(token.user.accessTokenExpires) ? token.user : undefined;
 
-    if(pathname === "/auth/login" || pathname === "/auth/register"){
-        if(token){
-            return NextResponse.redirect(new URL("/", request.url))
-        }
-    }
+    const { pathname, search, searchParams } = request.nextUrl;
+    const redirectTo = (path: string) => NextResponse.redirect(new URL(path, request.url));
+    const redirectToLogin = () => {
+        const url = new URL("/auth/login", request.url);
+        url.searchParams.set("callbackUrl", pathname + search);
+        return NextResponse.redirect(url);
+    };
 
-    if(pathname.startsWith("/admin")){
-        if(!token){
-            const url = new URL("/auth/login", request.url);
-            url.searchParams.set("callbackUrl", encodeURI(request.url))
-            return NextResponse.redirect(url)
-        }
-
-    if(token?.user?.role !== 'admin'){
-        return NextResponse.redirect(new URL("/", request.url))
+    if (pathname === "/" || pathname === "/auth/login" || pathname === "/auth/register") {
+        if (user) return redirectTo(homeForRole(user.role, searchParams.get("callbackUrl")));
+        return NextResponse.next();
     }
 
-    if(pathname === "/admin"){
-        return NextResponse.redirect(new URL("/admin/dashboard", request.url))
-    }
+    if (isUnder(pathname, "/admin")) {
+        if (!user) return redirectToLogin();
+        if (user.role !== "admin") return redirectTo(DEFAULT_MEMBER_PATH);
+        if (pathname === "/admin") return redirectTo(ADMIN_HOME_PATH);
+        return NextResponse.next();
     }
 
-    if(pathname.startsWith("/member")){
-       if(!token){
-            const url = new URL("/auth/login", request.url);
-            url.searchParams.set("callbackUrl", encodeURI(request.url))
-            return NextResponse.redirect(url)
-        }
-        
-        if(pathname === "/member"){
-        return NextResponse.redirect(new URL("/member/dashboard", request.url))
+    if (MEMBER_ONLY.some((base) => isUnder(pathname, base))) {
+        if (!user) return redirectToLogin();
+        if (user.role === "admin") return redirectTo(ADMIN_HOME_PATH);
     }
-    }
+
+    return NextResponse.next();
 }
 
 export const config = {
-    matcher: ["/auth/:path*", "/admin/:path*", "/member/:path*"],
+    matcher: [
+        "/",
+        "/auth/login",
+        "/auth/register",
+        "/admin/:path*",
+        "/checkout/:path*",
+        "/payment-status/:path*",
+        "/tickets/:path*",
+        "/rewards/:path*",
+        "/wishlist/:path*",
+        "/profile/:path*",
+        "/notifications/:path*",
+    ],
 }

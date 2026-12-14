@@ -1,51 +1,17 @@
-import { CiBookmark, CiGrid41, CiSettings, CiShoppingTag, CiViewList, CiWallet } from "react-icons/ci";
+import { CiBullhorn, CiGrid41, CiMoneyBill, CiReceipt, CiSettings, CiShoppingTag, CiUser, CiViewList } from "react-icons/ci";
+import { BsQrCodeScan } from "react-icons/bs";
 
+// Sidebar admin sesuai Bagian 7 spesifikasi. "Kembali ke Website" dan "Keluar" ada di bawah sidebar.
 const SIDEBAR_ADMIN = [
-    {
-        key : "dashboard",
-        label : "Dashboard",
-        href: "/admin",
-        icon: <CiGrid41 />
-    },  {
-        key : "event",
-        label : "Event",
-        href: "/admin/event",
-        icon: <CiViewList />
-    },  {
-        key : "category",
-        label : "Category",
-        href: "/admin/category",
-        icon: <CiShoppingTag />
-    },  {
-        key : "banner",
-        label : "Banner",
-        href: "/admin/banner",
-        icon: <CiBookmark />
-    }, {
-        key : "transaction",
-        label : "Transaction",
-        href: "/admin/transaction",
-        icon: <CiWallet />
-    },
+    { key: "dashboard", label: "Dashboard", href: "/admin/dashboard", icon: <CiGrid41 /> },
+    { key: "events", label: "Kelola Tiket Acara", href: "/admin/events", icon: <CiViewList /> },
+    { key: "categories", label: "Kategori", href: "/admin/categories", icon: <CiShoppingTag /> },
+    { key: "transactions", label: "Transaksi", href: "/admin/transactions", icon: <CiReceipt /> },
+    { key: "finance", label: "Kelola Keuangan", href: "/admin/finance", icon: <CiMoneyBill /> },
+    { key: "scan", label: "Scan QR", href: "/admin/scan", icon: <BsQrCodeScan /> },
+    { key: "users", label: "Kelola Pengguna", href: "/admin/users", icon: <CiUser /> },
+    { key: "announcements", label: "Pengumuman", href: "/admin/announcements", icon: <CiBullhorn /> },
+    { key: "settings", label: "Pengaturan", href: "/admin/settings", icon: <CiSettings /> },
 ]
 
-const SIDEBAR_MEMBER = [
-    {
-        key : "dashboard",
-        label : "Dashboard",
-        href: "/member",
-        icon: <CiGrid41 />
-    },  {
-        key : "transaction",
-        label : "Transaction",
-        href: "/member/transaction",
-        icon: <CiWallet />
-    }, {
-        key : "setting",
-        label : "Setting",
-        href: "/member/setting",
-        icon: <CiSettings />
-    }
-]
-
-export {SIDEBAR_ADMIN, SIDEBAR_MEMBER}
+export { SIDEBAR_ADMIN }

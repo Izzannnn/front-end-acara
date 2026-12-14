@@ -11,7 +11,15 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "system-ui", "sans-serif"],
+      },
+      // Bayangan keras bergeser khas TixLy; versi "calm" untuk panel admin.
+      boxShadow: {
+        hard: "4px 4px 0 0 #171310",
+        "hard-sm": "2px 2px 0 0 #171310",
+        "hard-lg": "6px 6px 0 0 #171310",
+        calm: "0 1px 2px 0 rgb(23 19 16 / 0.06), 0 1px 3px 0 rgb(23 19 16 / 0.08)",
       },
       colors: {
         brand: {
@@ -50,6 +58,20 @@ const config: Config = {
     },
   },
   darkMode: "class",
-  plugins: [nextui()],
+  plugins: [
+    nextui({
+      themes: {
+        light: {
+          colors: {
+            background: "#FFFBF6",
+            foreground: "#171310",
+            focus: "#FB7221",
+            primary: { DEFAULT: "#FB7221", foreground: "#171310" },
+            warning: { DEFAULT: "#FB7221", foreground: "#171310" },
+          },
+        },
+      },
+    }),
+  ],
 };
 export default config;

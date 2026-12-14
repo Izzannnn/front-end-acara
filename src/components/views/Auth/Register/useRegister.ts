@@ -6,12 +6,17 @@ import { IRegister } from "@/types/Auth"
 import authServices from "@/services/auth.service"
 import { useMutation } from "@tanstack/react-query"
 import { useRouter } from "next/router"
+import { getErrorMessage } from "@/utils/error"
 
 const registerSchema = yup.object().shape({
     fullname: yup.string().required("Please input your Fullname"),
     username: yup.string().required("Please input your Username"),
     email: yup.string().email("Email format not valid").required("Please input your Email"),
-    password: yup.string().min(8, "Minimal 8 Characters").required("Please input your Password"),
+    // Sama dengan aturan backend: minimal 6 karakter, ada huruf besar dan angka.
+    password: yup.string().min(6, "Minimal 6 karakter")
+        .matches(/[A-Z]/, "Minimal satu huruf besar")
+        .matches(/\d/, "Minimal satu angka")
+        .required("Please input your Password"),
     confirmPassword: yup.string().oneOf([yup.ref("password"), ""], "Password not match").required("Please input your Password Confirmation"),
 })
 
@@ -42,7 +47,7 @@ const useRegister = () => {
         mutationFn: registerService,
         onError(error){
             setError("root", {
-                message: error.message,
+                message: getErrorMessage(error),
             })
         },
         onSuccess: () => {

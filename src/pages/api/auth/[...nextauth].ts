@@ -3,13 +3,17 @@ import NextAuth from "next-auth";
 import CredentialsProvider  from "next-auth/providers/credentials";
 import { JWTExtended, SessionExtended, UserExtended } from "@/types/Auth";
 import authServices from "@/services/auth.service";
+import { getErrorMessage, getErrorStatus } from "@/utils/error";
+import { isAccessTokenExpired, jwtExpiresAt, toLoginErrorCode } from "@/utils/auth-errors";
 
-
+// Sama dengan default JWT_EXPIRES_IN backend (7d). Batas sebenarnya tetap exp token backend
+// (accessTokenExpires), jadi sesi web tidak pernah lebih lama dari token backend walau maxAge bergulir.
+const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
 
 export default NextAuth({
     session: {
         strategy: "jwt",
-        maxAge: 60 * 60 * 24,
+        maxAge: SESSION_MAX_AGE_SECONDS,
     },
     secret: environment.AUTH_SECRET,
     providers: [
@@ -28,23 +32,28 @@ export default NextAuth({
                     password: string;
                 }
 
-                const result = await authServices.login({
-                    identifier,
-                    password
-                });
+                // Error yang dilempar di sini sampai ke UI sebagai result.error dari signIn(redirect:false).
+                let accessToken: string;
+                try {
+                    const result = await authServices.login({ identifier, password });
+                    accessToken = result.data.data;
+                } catch (error) {
+                    throw new Error(toLoginErrorCode(getErrorStatus(error), getErrorMessage(error)));
+                }
 
-                const accessToken = result.data.data;
+                let user: UserExtended;
+                try {
+                    const me = await authServices.getProfileWithToken(accessToken);
+                    user = me.data.data;
+                } catch (error) {
+                    throw new Error(getErrorMessage(error));
+                }
 
-                const me = await authServices.getProfileWithToken(accessToken);
-                const user = me.data.data;
+                if (!accessToken || !user?._id) return null;
 
-                if(accessToken && result.status === 200 && 
-                    user._id && me.status === 200){
-                        user.accesToken = accessToken;
-                        return user
-                    }else{
-                        return null
-                    }
+                user.accesToken = accessToken;
+                user.accessTokenExpires = jwtExpiresAt(accessToken);
+                return user
             }
         })
     ],
@@ -65,7 +74,12 @@ export default NextAuth({
                 token: JWTExtended;
             }){
                 session.user = token.user;
-                session.accessToken = token.user?.accesToken;
+                if (isAccessTokenExpired(token.user?.accessTokenExpires)) {
+                    session.expired = true;
+                    session.accessToken = undefined;
+                } else {
+                    session.accessToken = token.user?.accesToken;
+                }
                 return session
             }
     }

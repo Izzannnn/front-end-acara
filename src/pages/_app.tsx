@@ -1,33 +1,49 @@
 import "@/styles/globals.css";
-import { cn } from "@/utils/cn";
 import { NextUIProvider } from "@nextui-org/react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { SessionProvider } from "next-auth/react";
 import type { AppProps } from "next/app";
-import { Inter } from "next/font/google";
+import { useRouter } from "next/router";
+import { Inter, Outfit } from "next/font/google";
+import { Toaster } from "react-hot-toast";
+import queryClient from "@/libs/react-query/client";
+import SessionWatcher from "@/components/commons/SessionWatcher";
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"]
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      refetchOnWindowFocus: false,
-      retry: false,
-    }
-  }
-})
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 export default function App({ Component, pageProps: {session, ...pageProps} }: AppProps) {
+  const router = useRouter();
   return (
     <SessionProvider session={session}>
     <QueryClientProvider client={queryClient}>
-  <NextUIProvider>
-    <main className={cn(inter.className)}>
+  <NextUIProvider navigate={router.push}>
+    {/* Variabel font di :root supaya ikut terpakai di portal (modal, dropdown, toast). */}
+    <style jsx global>{`
+      :root {
+        --font-sans: ${inter.style.fontFamily};
+        --font-display: ${outfit.style.fontFamily};
+      }
+    `}</style>
+    <SessionWatcher />
+    <main className="font-sans">
     <Component {...pageProps} />
     </main>
+    <Toaster
+      position="top-center"
+      toastOptions={{
+        className: "!rounded-xl !border-2 !border-ink !font-sans !text-sm !text-ink !shadow-hard-sm",
+      }}
+    />
   </NextUIProvider> 
     </QueryClientProvider>
     </SessionProvider>

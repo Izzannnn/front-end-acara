@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 
 import Logo from "@/components/commons/Logo";
+import environment from "@/config/environment";
 import { cn } from "@/utils/cn";
 
 import { LANDING_NAV } from "./Landing.constants";
@@ -171,8 +172,9 @@ const LandingNavbar = () => {
             >
               Login
             </Link>
+            {environment.CONTACT_EMAIL && (
             <Link
-              href="mailto:hak@hubaduan.id?subject=Bantuan%20TixLy"
+              href={`mailto:${environment.CONTACT_EMAIL}?subject=Bantuan%20TixLy`}
               onClick={handleNavigate}
               className={cn(
                 "mt-2 text-center text-xs font-semibold uppercase tracking-[0.16em] text-[#7E6F60]",
@@ -181,6 +183,7 @@ const LandingNavbar = () => {
             >
               Hubungi Kami
             </Link>
+            )}
           </div>
         </div>
       )}

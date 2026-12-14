@@ -1,9 +1,9 @@
 import { cn } from "@/utils/cn";
-import { Button, Listbox, ListboxItem } from "@nextui-org/react";
-import { signOut } from "next-auth/react";
-import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/router";
-import { CiLogout } from "react-icons/ci";
+import { CiGlobe, CiLogout } from "react-icons/ci";
+import Logo from "@/components/commons/Logo";
+import { logout } from "@/libs/auth/client-state";
 
 interface SidebarItem {
     key: string;
@@ -15,46 +15,51 @@ interface SidebarItem {
 interface PropTypes {
     sidebarItems : SidebarItem[];
     isOpen : boolean;
+    onNavigate: () => void;
 }
 
+const itemClass = "flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors [&>svg]:text-xl";
+
 const DashboardLayoutSidebar = (props: PropTypes) => {
-        const {sidebarItems, isOpen} = props;
+        const {sidebarItems, isOpen, onNavigate} = props;
         const router = useRouter()
     return (
-        <div className={cn("fixed lg:relative z-50 flex h-screen w-full max-w-[300px] -translate-x-full flex-col justify-between border-r-1 border-default-200 bg-white px-4 py-6 transition-all lg:translate-x-0",
+        <aside className={cn("fixed z-50 flex h-screen w-full max-w-[280px] -translate-x-full flex-col justify-between border-r border-[#E9DDCF] bg-white px-4 py-6 transition-transform lg:relative lg:translate-x-0",
             {"translate-x-0" :isOpen}
         )}>
-            <div>
-                <div className="flex justify-center">
-                    <Image src="/images/general/logo.svg" 
-                    alt="logo" width={180} height={60} 
-                    className="mb-6 w-32" onClick={() => router.push('/')} />
+            <div className="min-h-0 overflow-y-auto">
+                <div className="mb-6 px-2">
+                    <Logo href="/admin/dashboard" />
                 </div>
-                <Listbox items={sidebarItems} variant="solid" aria-label="Dashboard Menu">
-                        {(item) => (
-                            <ListboxItem key={item.key} className={cn("my-1 h-12 text-2xl", {
-                                "bg-warning-500 text-white" : router.pathname.startsWith(item.href,)
-                            })}
-                            startContent={item.icon}
-                            textValue={item.label}
-                            aria-labelledby={item.label}
-                            aria-describedby={item.label}>
-                                <p className="text-small">{item.label}</p>
-                            </ListboxItem>
-                        )}
-                    </Listbox>
+                <nav aria-label="Menu admin" className="flex flex-col gap-1">
+                    {sidebarItems.map((item) => {
+                        const active = router.pathname === item.href || router.pathname.startsWith(`${item.href}/`);
+                        return (
+                            <Link
+                                key={item.key}
+                                href={item.href}
+                                onClick={onNavigate}
+                                aria-current={active ? "page" : undefined}
+                                className={cn(itemClass, active ? "bg-brand text-ink" : "text-[#5C5045] hover:bg-sand")}
+                            >
+                                {item.icon}
+                                {item.label}
+                            </Link>
+                        );
+                    })}
+                </nav>
             </div>
-            <div className="flex items-center p-1">
-                <Button color="warning" 
-                    fullWidth variant="light" 
-                    className="flex justify-start rounded-lg px-2 py-1.5"
-                    size="lg"
-                    onClick={() => signOut()}>
-                        <CiLogout />
-                        Logout
-                    </Button>
+            <div className="flex flex-col gap-1 border-t border-[#E9DDCF] pt-4">
+                <Link href="/home" className={cn(itemClass, "text-[#5C5045] hover:bg-sand")}>
+                    <CiGlobe />
+                    Kembali ke Website
+                </Link>
+                <button type="button" onClick={() => void logout()} className={cn(itemClass, "text-danger hover:bg-danger-50")}>
+                    <CiLogout />
+                    Keluar
+                </button>
             </div>
-        </div>
+        </aside>
     )
 }
 

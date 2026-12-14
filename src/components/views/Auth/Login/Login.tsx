@@ -1,10 +1,11 @@
-import { Button, Card, CardBody, Input, Spinner, toggle } from "@nextui-org/react"
+import { Button, Card, CardBody, Input, Spinner } from "@nextui-org/react"
 import Image from "next/image"
 import Link from "next/link"
 import useLogin from "./useLogin"
 import { FaEye ,FaEyeSlash } from "react-icons/fa6"
 import { Controller } from "react-hook-form"
 import { cn } from "@/utils/cn"
+import AuthErrorMessage from "@/components/commons/AuthErrorMessage"
 
 const Login = () => {
     const { isVisible, 
@@ -31,18 +32,14 @@ const Login = () => {
                     height={1024}
                 />
             </div>
-            <Card>
-                <CardBody className="p-8">
+            <Card className="w-full max-w-[400px]">
+                <CardBody className="p-6 sm:p-8">
                     <h2 className="text-2xl font-bold text-[#FB7221]">Login</h2>
                     <p className="text-small mb-4 mt-2">Don{"'"}t have an account?
                         <Link href="/auth/register" className="font-semibold text-[#fb7121e0]">Register here</Link>
                     </p>
-                    {errors.root && (
-                        <p className="mb-2 font-medium text-danger">
-                            {errors?.root?.message}
-                        </p>
-                    )}
-                    <form className={cn("flex w-80 flex-col", Object.keys(errors).length > 0 ? "gap-2" : "gap-4")} onSubmit={handleSubmit(handleLogin)}>
+                    <AuthErrorMessage code={errors.root?.message} />
+                    <form className={cn("flex w-full max-w-80 flex-col", Object.keys(errors).length > 0 ? "gap-2" : "gap-4")} onSubmit={handleSubmit(handleLogin)}>
 
                         <Controller 
                         name="identifier" 
@@ -81,7 +78,9 @@ const Login = () => {
                         } />
                         )}/> 
                         
-                     <Button color="warning"  className="text-white" size="lg" type="submit">
+                        <Link href="/auth/forgot-password" className="-mt-1 self-end text-small font-semibold text-[#fb7121e0]">Lupa password?</Link>
+
+                     <Button color="warning"  className="text-white" size="lg" type="submit" isDisabled={isPendingLogin}>
                         {isPendingLogin ? (
                             <Spinner color="warning" size="sm"/>
                         ) : "Login"}
